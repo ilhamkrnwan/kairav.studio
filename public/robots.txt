@@ -1,0 +1,44 @@
+# Robots.txt for Kairav Studio (https://kairavstudio.com)
+# Configured according to OpenSEO, GEO, and AEO best practices
+
+User-Agent: *
+Allow: /
+Disallow: /api/private/
+Disallow: /admin/
+
+# Explicitly welcome Search & Generative AI Crawlers for GEO Citation Indexing
+User-Agent: Googlebot
+Allow: /
+
+User-Agent: Bingbot
+Allow: /
+
+User-Agent: GPTBot
+Allow: /
+
+User-Agent: OAI-SearchBot
+Allow: /
+
+User-Agent: ChatGPT-User
+Allow: /
+
+User-Agent: Google-Extended
+Allow: /
+
+User-Agent: PerplexityBot
+Allow: /
+
+User-Agent: ClaudeBot
+Allow: /
+
+User-Agent: Claude-Web
+Allow: /
+
+User-Agent: cohere-ai
+Allow: /
+
+# Sitemap Declarations
+Sitemap: https://kairavstudio.com/sitemap.xml
+
+# LLM Documentation for Generative Engine Discovery
+# See https://kairavstudio.com/llms.txt

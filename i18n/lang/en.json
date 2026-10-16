@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "title": "Kairav Studio — Battle-Tested Technology Solutions",
+    "description": "Technology consulting studio focused on building tested, measurable, and production-ready digital solutions."
+  },
+  "Work": "Work",
+  "Services": "Services",
+  "Tools": "Tools",
+  "Insights": "Insights",
+  "About": "About",
+  "Teams": "Teams",
+  "Contact": "Contact",
+  "Start a Project": "Start a Project",
+  "Email Kairav Studio": "Email Kairav Studio",
+  "GitHub": "GitHub",
+  "Menu": "Menu",
+  "Navigate": "Navigate",
+  "Language": "Language",
+  "LanguageSwitch": "ID",
+  "Premium websites, fast builds, SEO/GEO-ready systems.": "Premium websites, fast builds, SEO/GEO-ready systems.",
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "portfolio": "Portfolio",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "Battle-Tested Technology Solutions",
+    "subtitle": "We build digital products that are proven reliable — not just 'it works'.",
+    "cta": "Get Started",
+    "cta_secondary": "Our Services"
+  },
+  "footer": {
+    "copyright": "© {year} Kairav Studio. All rights reserved.",
+    "tagline": "Battle-tested systems for sustainable growth."
+  }
+}

@@ -12,7 +12,7 @@ Kairav Studio adalah **kolektif developer**: wadah bersama tempat anggotanya mem
 
 ### 1.1 Konsep (DRAFT — K11, menunggu persetujuan tim)
 
-**Satu kalimat:** Kairav Studio adalah studio bersama milik sepuluh developer, tempat mereka memamerkan karya masing-masing dan mengerjakan project bersama.
+**Satu kalimat:** Kairav Studio adalah studio bersama milik dua belas developer, tempat mereka memamerkan karya masing-masing dan mengerjakan project bersama.
 
 Studio ini punya tiga fungsi:
 
@@ -108,7 +108,7 @@ Data boleh tampil di website hanya kalau berasal dari salah satu sumber berikut:
 
 ## 3. Anggota
 
-Sepuluh anggota, urut alfabetis berdasarkan handle GitHub. Nama tampil mengikuti K23.
+Dua belas anggota, urut alfabetis berdasarkan handle GitHub (dua yang terakhir bergabung 22 Desember 2026: `Mofttach` dan `san1700`). Nama tampil mengikuti K23.
 
 Data diambil dari API GitHub publik pada 20 Desember 2026. Tidak ada satu pun anggota yang sudah mengisi formulir §3.1. Kolom "Bio GitHub" adalah teks asli dari profil, belum disetujui untuk ditampilkan apa adanya.
 
@@ -120,8 +120,10 @@ Data diambil dari API GitHub publik pada 20 Desember 2026. Tidak ada satu pun an
 | [ilhamkrnwan](https://github.com/ilhamkrnwan) | K A I R A V | "Fullstack Web & Mobile Developer … Informatics Student" | Blora – Yogyakarta | ilhamkrnwan.my.id | 104 | Ya, sebagai "Inisiator & Lead Engineer" (melanggar K3) |
 | [ilhamust](https://github.com/ilhamust) | Ilham Mustaqim | — | Yogyakarta | ilhammustaqim.my.id | 52 | Belum |
 | [JurisDataNerd](https://github.com/JurisDataNerd) | PsychoNerd (alias) | "Web Developer \| Junior Fullstack Developer \| Freelance" | Indonesia | fauzanarisanto.my.id | 27 | Belum |
+| [Mofttach](https://github.com/Mofttach) | Mohammad Fattachul Alim | — | — | mofttach.my.id | — | Ya (22 Des 2026) |
 | [rahmativaldy](https://github.com/rahmativaldy) | Rahmat Ivaldy | — | — | portofolio-valdy-iota.vercel.app (homepage repo) | 2 | Belum |
 | [Reyyy-05](https://github.com/Reyyy-05) | Reyhan Albar Fahryan | "Down for anything interesting" | Yogyakarta | reyhanalbar.vercel.app (homepage repo) | 19 | Ya |
+| [san1700](https://github.com/san1700) | SANMHMD17 | — | — | — (situs: sanmhmd.vercel.app) | — | Ya (22 Des 2026) |
 | [ulililzam](https://github.com/ulililzam) | Ah Irfan Ulil Ilzam | "a Junior Mobile Developer" | Yogyakarta | — | 9 | Belum |
 | [zer005](https://github.com/zer005) | Ahmad Nor Hidayah Aditya Pavilion | "Informatics Students \| UNU Jogja / Fullstack Dev • IoT …" | — | — | 12 | Belum |
 
@@ -129,6 +131,7 @@ Catatan:
 
 - **Profil hampir kosong:** `rahmativaldy` (2 repo, tanpa bio) dan `fantzyyy` (3 repo, tanpa bio). Untuk keduanya formulir §3.1 wajib diisi sebelum tampil layak.
 - **Alias:** `fantzyyy` ("Moriarty") dan `JurisDataNerd` ("PsychoNerd"). Untuk `fantzyyy`, nama asli hanya bisa ditebak dari nama repo, jadi **tidak boleh dipakai** sebelum ada konfirmasi (K4). Untuk `JurisDataNerd`, situs pribadinya sendiri (fauzanarisanto.my.id) menautkan akun ini dan memakai nama **Fauzan Arisanto**. Nama tampil tetap mengikuti K23. **Pembaruan 21 Desember 2026:** tim mengonfirmasi `fantzyyy` adalah Miftahul Irfan Al Barqi; nama, profesi (Project Manager), dan deskripsinya diambil dari irfanalbarqi.vercel.app.
+- **Anggota baru 22 Desember 2026:** tim memberikan situs pribadi `Mofttach` (mofttach.my.id) dan `san1700` (sanmhmd.vercel.app). Nama tampil, profesi, deskripsi, lokasi, dan media sosial diambil dari situs itu (Mohammad Fattachul 'Alim; Mohammad Ikhsan), ditulis ulang dalam bahasa awam. Klaim angka di situs mereka (IPK, jumlah project, kepuasan klien) dan nomor WhatsApp tidak dipakai. Tim juga menyebut `Mofttach` ikut mengerjakan GENIUS UNU; perannya dicatat "Team member" sampai ada rincian.
 - **Afiliasi kampus** (UNU Yogyakarta) muncul di profil beberapa anggota. Jangan disebut di situs sebelum dikonfirmasi bahwa itu relevan dengan identitas Kairav.
 - **Nama "Kairav":** display name GitHub `ilhamkrnwan` adalah "K A I R A V", dan repo `ilhamkrnwan/kairav` dideskripsikan sebagai portofolio pribadinya. Nama studio dan brand pribadi satu anggota saat ini tumpang tindih — diputuskan di K24.
 - **Belum diambil:** pinned repos (perlu token GitHub yang valid; token `gh` lokal kedaluwarsa).

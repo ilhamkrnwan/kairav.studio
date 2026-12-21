@@ -121,6 +121,34 @@ export const members: Member[] = [
     ]
   },
   {
+    // name, role, bio and location from mofttach.my.id, given by the team (22 Dec 2026)
+    "handle": "Mofttach",
+    "id": 74574678,
+    "name": "Mohammad Fattachul 'Alim",
+    "role": "AI, Blockchain & IoT Developer",
+    "bio": "Builds with AI, blockchain, and IoT, and brings people together in tech communities.",
+    "loc": "Yogyakarta",
+    "web": "https://mofttach.my.id",
+    "social": [
+      {
+        "type": "email",
+        "url": "mailto:mofttach@gmail.com"
+      },
+      {
+        "type": "instagram",
+        "url": "https://instagram.com/mofttach"
+      },
+      {
+        "type": "linkedin",
+        "url": "https://linkedin.com/in/mofttach"
+      },
+      {
+        "type": "x",
+        "url": "https://x.com/mofttach"
+      }
+    ]
+  },
+  {
     "handle": "rahmativaldy",
     "id": 187558732,
     "name": "Rahmat Ivaldy",
@@ -142,6 +170,30 @@ export const members: Member[] = [
       {
         "type": "instagram",
         "url": "https://www.instagram.com/reyhanalbar_05/"
+      }
+    ]
+  },
+  {
+    // name, role, bio and location from sanmhmd.vercel.app, given by the team (22 Dec 2026)
+    "handle": "san1700",
+    "id": 218197746,
+    "name": "Mohammad Ikhsan",
+    "role": "Video Editor & Visual Creator",
+    "bio": "Tells stories through video, drone footage, photography, and graphic design.",
+    "loc": "Yogyakarta",
+    "web": "https://sanmhmd.vercel.app",
+    "social": [
+      {
+        "type": "email",
+        "url": "mailto:iechantwiranata@gmail.com"
+      },
+      {
+        "type": "instagram",
+        "url": "https://www.instagram.com/san_mhmd17/"
+      },
+      {
+        "type": "linkedin",
+        "url": "https://www.linkedin.com/in/mohammad-ikhsan-2474a240b"
       }
     ]
   },

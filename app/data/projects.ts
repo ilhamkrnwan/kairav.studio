@@ -51,7 +51,8 @@ export const projects: Project[] = [
       ilhamkrnwan: 'Backend Developer',
       JurisDataNerd: 'Lead IT & Digital Support',
       adianvel: 'Team member',
-      HudaMuliya: 'Team member'
+      HudaMuliya: 'Team member',
+      Mofttach: 'Team member'
     }
   }
 ]

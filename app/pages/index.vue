@@ -18,9 +18,11 @@ const spots: Record<string, { side: 'l' | 'r', t: number, y: number, ay: number,
   HudaMuliya: { side: 'l', t: 0.85, y: 250, ay: 136 },
   ilhamkrnwan: { side: 'l', t: 0.12, y: 30, ay: 172, keep: true },
   ilhamust: { side: 'l', t: 0.2, y: 262, ay: 208 },
+  Mofttach: { side: 'l', t: 0.55, y: 70, ay: 82 },
   JurisDataNerd: { side: 'r', t: 0.9, y: 40, ay: 64, keep: true },
   rahmativaldy: { side: 'r', t: 0.45, y: 150, ay: 100 },
   'Reyyy-05': { side: 'r', t: 0.85, y: 250, ay: 136 },
+  san1700: { side: 'r', t: 0.55, y: 70, ay: 82 },
   ulililzam: { side: 'r', t: 0.12, y: 30, ay: 172, keep: true },
   zer005: { side: 'r', t: 0.2, y: 262, ay: 208 }
 }

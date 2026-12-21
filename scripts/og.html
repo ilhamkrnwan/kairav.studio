@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<title>Kairav Studio</title>
+<style>
+@font-face { font-family: Display; src: url('/display.woff2'); font-weight: 300 900 }
+@font-face { font-family: Text; src: url('/text.woff2'); font-weight: 300 700 }
+* { box-sizing: border-box }
+body {
+  --ink: #0b0c0f; --paper: #f4f2ea; --lime: #c4dc3a;
+  --bg: var(--paper); --fg: var(--ink); --accent: #50620b;
+  margin: 0; width: 1200px; height: 630px; overflow: hidden;
+  background: var(--bg); color: var(--fg); font: 500 30px Text;
+}
+.dark { --bg: var(--ink); --fg: var(--paper); --accent: var(--lime) }
+.lime { --bg: var(--lime); --accent: var(--ink) }
+header, footer { display: flex; align-items: center; position: absolute; left: 74px; gap: 16px }
+header { top: 65px; font: 660 35px Display; letter-spacing: -.035em }
+header img { width: 56px; height: 56px }
+body:not(.dark) header img { filter: brightness(0) }
+.home header img { width: 82px; height: 82px }
+.home header b { display: none }
+header b { font-weight: inherit }
+footer {
+  bottom: 59px; width: 545px; padding-top: 19px; font-size: 26px; letter-spacing: -.02em;
+  border-top: 1.5px solid color-mix(in srgb, var(--fg) 32%, transparent);
+}
+footer svg { width: 23px; height: 23px; color: var(--accent) }
+footer small { margin-left: auto; font: 570 18px Text; text-transform: uppercase; letter-spacing: .11em }
+main { position: absolute; top: 149px; height: 334px; width: 567px; left: 72px; display: flex; flex-direction: column; justify-content: center }
+h1 { margin: 0; font: 570 96px/1.02 Display; text-wrap: balance; letter-spacing: -.04em }
+p { font: 460 32px/1.26 Text; letter-spacing: -.02em; margin: 24px 0 0; text-wrap: balance }
+p:empty { display: none }
+.dark p { color: var(--lime) }
+.home main, .contact main, .about main { width: 660px }
+.home h1, .contact h1, .about h1 { white-space: nowrap }
+.profile main, .profile footer, .project main, .works main { width: 514px }
+.home p { font-size: 34px }
+aside { position: absolute; inset: 0; z-index: -1 }
+.waves { width: 100%; height: 100%; fill: none; stroke: var(--accent); stroke-width: 3 }
+.about .waves, .terms .waves { transform: scaleY(-1) }
+.privacy .waves, .terms .waves { stroke-width: 2 }
+.photo {
+  position: absolute; top: 74px; right: 74px; width: 482px; height: 482px; object-fit: cover;
+  clip-path: polygon(0 0, 100% 0, 100% 82%, 82% 100%, 0 100%);
+}
+.profile aside::before {
+  content: ""; position: absolute; right: 74px; bottom: 74px; width: 64px; height: 64px;
+  background: var(--lime); clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+.gallery {
+  position: absolute; width: 508px; right: 67px; top: 50%; transform: translateY(-50%);
+  display: grid; justify-items: center; gap: 12px;
+}
+.row { display: flex; gap: 12px }
+.row img { width: 118px; height: 118px; border-radius: 50%; object-fit: cover }
+.works aside, .project aside {
+  left: auto; width: 528px; overflow: hidden;
+  clip-path: polygon(25% 0, 100% 0, 100% 100%, 0 100%, 0 21%);
+}
+.works .photo, .project .photo {
+  right: 0; top: -9%; width: 100%; height: 146%; object-position: center top; clip-path: none;
+}
+.project::before, .works::before {
+  content: ""; position: absolute; right: 433px; top: 0; width: 95px; height: 95px;
+  background: var(--lime); clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+</style>
+<header><img src="/logo-mark.avif" alt=""><b>Kairav Studio</b></header>
+<main><h1></h1><p></p></main>
+<footer><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20 20 4M5 4H20V19"/></svg><small></small></footer>
+<aside></aside>
+</html>

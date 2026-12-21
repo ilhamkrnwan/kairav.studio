@@ -1,0 +1,146 @@
+{
+  "/": {
+    "image": "/og/id/home.jpg",
+    "alt": "Kairav Studio · Website, integrasi sistem, AI dan IoT"
+  },
+  "/about": {
+    "image": "/og/id/about.jpg",
+    "alt": "Kairav Studio · Tentang kami · Tim developer dari Sleman, Yogyakarta"
+  },
+  "/teams": {
+    "image": "/og/id/teams.jpg",
+    "alt": "Kairav Studio · Tim kami"
+  },
+  "/contact": {
+    "image": "/og/id/contact.jpg",
+    "alt": "Kairav Studio · Hubungi kami · kairavstud@gmail.com"
+  },
+  "/works": {
+    "image": "/og/id/works.jpg",
+    "alt": "Kairav Studio · Project pilihan · GENIUS UNU Jogja 2026"
+  },
+  "/privacy-policy": {
+    "image": "/og/id/privacy-policy.jpg",
+    "alt": "Kairav Studio · Kebijakan privasi"
+  },
+  "/terms": {
+    "image": "/og/id/terms.jpg",
+    "alt": "Kairav Studio · Syarat penggunaan"
+  },
+  "/teams/adianvel": {
+    "image": "/og/id/teams/adianvel.jpg",
+    "alt": "Kairav Studio · Anggota tim · Adiansyah · Developer lepas"
+  },
+  "/teams/fantzyyy": {
+    "image": "/og/id/teams/fantzyyy.jpg",
+    "alt": "Kairav Studio · Anggota tim · Miftahul Irfan Al Barqi · Project Manager"
+  },
+  "/teams/hudamuliya": {
+    "image": "/og/id/teams/hudamuliya.jpg",
+    "alt": "Kairav Studio · Anggota tim · Huda Muliya · Frontend Developer & UI/UX"
+  },
+  "/teams/ilhamkrnwan": {
+    "image": "/og/id/teams/ilhamkrnwan.jpg",
+    "alt": "Kairav Studio · Anggota tim · K A I R A V · Fullstack Web & Mobile Developer"
+  },
+  "/teams/ilhamust": {
+    "image": "/og/id/teams/ilhamust.jpg",
+    "alt": "Kairav Studio · Anggota tim · Ilham Mustaqim · Developer"
+  },
+  "/teams/jurisdatanerd": {
+    "image": "/og/id/teams/jurisdatanerd.jpg",
+    "alt": "Kairav Studio · Anggota tim · PsychoNerd · Web & Fullstack Developer"
+  },
+  "/teams/rahmativaldy": {
+    "image": "/og/id/teams/rahmativaldy.jpg",
+    "alt": "Kairav Studio · Anggota tim · Rahmat Ivaldy · Frontend, Mobile Developer & UI/UX Designer"
+  },
+  "/teams/reyyy-05": {
+    "image": "/og/id/teams/reyyy-05.jpg",
+    "alt": "Kairav Studio · Anggota tim · Reyhan Albar Fahryan · Developer"
+  },
+  "/teams/ulililzam": {
+    "image": "/og/id/teams/ulililzam.jpg",
+    "alt": "Kairav Studio · Anggota tim · Ah Irfan Ulil Ilzam · Mobile Developer"
+  },
+  "/teams/zer005": {
+    "image": "/og/id/teams/zer005.jpg",
+    "alt": "Kairav Studio · Anggota tim · Ahmad Nor Hidayah Aditya Pavilion · Fullstack Developer & IoT"
+  },
+  "/works/genius-unu": {
+    "image": "/og/id/works/genius-unu.jpg",
+    "alt": "Kairav Studio · Project · GENIUS UNU Jogja 2026 · Universitas Nahdlatul Ulama Yogyakarta"
+  },
+  "/en": {
+    "image": "/og/en/home.jpg",
+    "alt": "Kairav Studio · Websites, system integration, AI and IoT"
+  },
+  "/en/about": {
+    "image": "/og/en/about.jpg",
+    "alt": "Kairav Studio · About us · Developers based in Sleman, Yogyakarta"
+  },
+  "/en/teams": {
+    "image": "/og/en/teams.jpg",
+    "alt": "Kairav Studio · Our team"
+  },
+  "/en/contact": {
+    "image": "/og/en/contact.jpg",
+    "alt": "Kairav Studio · Contact us · kairavstud@gmail.com"
+  },
+  "/en/works": {
+    "image": "/og/en/works.jpg",
+    "alt": "Kairav Studio · Selected projects · GENIUS UNU Jogja 2026"
+  },
+  "/en/privacy-policy": {
+    "image": "/og/en/privacy-policy.jpg",
+    "alt": "Kairav Studio · Privacy policy"
+  },
+  "/en/terms": {
+    "image": "/og/en/terms.jpg",
+    "alt": "Kairav Studio · Terms of use"
+  },
+  "/en/teams/adianvel": {
+    "image": "/og/en/teams/adianvel.jpg",
+    "alt": "Kairav Studio · Team member · Adiansyah · Freelance Developer"
+  },
+  "/en/teams/fantzyyy": {
+    "image": "/og/en/teams/fantzyyy.jpg",
+    "alt": "Kairav Studio · Team member · Miftahul Irfan Al Barqi · Project Manager"
+  },
+  "/en/teams/hudamuliya": {
+    "image": "/og/en/teams/hudamuliya.jpg",
+    "alt": "Kairav Studio · Team member · Huda Muliya · Frontend Developer & UI/UX"
+  },
+  "/en/teams/ilhamkrnwan": {
+    "image": "/og/en/teams/ilhamkrnwan.jpg",
+    "alt": "Kairav Studio · Team member · K A I R A V · Fullstack Web & Mobile Developer"
+  },
+  "/en/teams/ilhamust": {
+    "image": "/og/en/teams/ilhamust.jpg",
+    "alt": "Kairav Studio · Team member · Ilham Mustaqim · Developer"
+  },
+  "/en/teams/jurisdatanerd": {
+    "image": "/og/en/teams/jurisdatanerd.jpg",
+    "alt": "Kairav Studio · Team member · PsychoNerd · Web & Fullstack Developer"
+  },
+  "/en/teams/rahmativaldy": {
+    "image": "/og/en/teams/rahmativaldy.jpg",
+    "alt": "Kairav Studio · Team member · Rahmat Ivaldy · Frontend, Mobile Developer & UI/UX Designer"
+  },
+  "/en/teams/reyyy-05": {
+    "image": "/og/en/teams/reyyy-05.jpg",
+    "alt": "Kairav Studio · Team member · Reyhan Albar Fahryan · Developer"
+  },
+  "/en/teams/ulililzam": {
+    "image": "/og/en/teams/ulililzam.jpg",
+    "alt": "Kairav Studio · Team member · Ah Irfan Ulil Ilzam · Mobile Developer"
+  },
+  "/en/teams/zer005": {
+    "image": "/og/en/teams/zer005.jpg",
+    "alt": "Kairav Studio · Team member · Ahmad Nor Hidayah Aditya Pavilion · Fullstack Developer & IoT"
+  },
+  "/en/works/genius-unu": {
+    "image": "/og/en/works/genius-unu.jpg",
+    "alt": "Kairav Studio · Projects · GENIUS UNU Jogja 2026 · Universitas Nahdlatul Ulama Yogyakarta"
+  }
+}

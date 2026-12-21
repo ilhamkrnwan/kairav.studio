@@ -1,0 +1,267 @@
+kv-mascot {
+  position: relative;
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  grid-template-rows: 96px auto;
+  color: #102328;
+}
+kv-mascot button {
+  display: block;
+  contain: layout paint;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  touch-action: manipulation;
+}
+kv-mascot button:enabled { cursor: pointer; }
+kv-mascot button:focus-visible { outline: 3px dashed currentColor; outline-offset: -4px; }
+kv-mascot svg { display: block; width: 100%; height: auto; }
+kv-mascot .kv-bubble {
+  align-self: end;
+  position: relative;
+  width: fit-content;
+  max-width: min(90%, 255px);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 12px 18px;
+  background: #fffdf1;
+  color: #102328;
+  border: 3px solid #102328;
+  border-radius: 24px;
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  box-shadow: 3px 3px 0 #102328;
+}
+kv-mascot .kv-bubble::after {
+  content: "";
+  position: absolute;
+  left: 43%;
+  bottom: -12px;
+  width: 16px;
+  height: 16px;
+  background: inherit;
+  border-left: 3px solid #102328;
+  border-bottom: 3px solid #102328;
+  transform: skewX(-24deg) rotate(-45deg);
+}
+/* Once the element runs, the bubble rests hidden and pops from its tail when the mascot speaks.
+   Without JS (:defined never matches) it stays visible with its fallback line. */
+kv-mascot:defined .kv-bubble {
+  transform-origin: 43% calc(100% + 12px);
+  transition: opacity .2s ease, transform .35s cubic-bezier(.34, 1.56, .64, 1), visibility 0s linear .35s;
+}
+kv-mascot:defined .kv-bubble:not(.is-on) {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px) scale(.6);
+  transition: opacity .18s ease, transform .2s ease, visibility 0s linear .2s;
+}
+kv-mascot:defined .kv-bubble.is-on { transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) {
+  kv-mascot:defined .kv-bubble, kv-mascot:defined .kv-bubble:not(.is-on) { transform: none; transition: none; }
+}
+/* click feedback: the mascot gives a little under the press, and a pop marks where it was touched */
+kv-mascot button svg { transform-origin: 50% 100%; transition: transform .18s cubic-bezier(.34, 1.56, .64, 1); }
+kv-mascot:not([data-pose="fly"]) button:active svg { transform: scale(.97, .95); }
+kv-mascot .kv-pop { position: absolute; width: 0; height: 0; pointer-events: none; z-index: 3; }
+kv-mascot .kv-pop::before { content: ""; position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; border-radius: 50%;
+  border: 3px solid #102328; background: rgba(255, 253, 241, .35); animation: kv-pop-ring .45s ease-out forwards; }
+kv-mascot .kv-pop i { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%;
+  background: #fffdf1; border: 2px solid #102328; animation: kv-pop-spark .5s cubic-bezier(.2, .8, .3, 1) forwards; }
+@keyframes kv-pop-ring { from { transform: scale(.2); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
+@keyframes kv-pop-spark { from { transform: rotate(var(--a)) translateX(6px) scale(1); opacity: 1; } to { transform: rotate(var(--a)) translateX(40px) scale(.3); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { kv-mascot button svg { transition: none; } kv-mascot button:active svg { transform: none; } }
+/* adapting colour: the page sets --kk-hue (tentang.html), every Kaikai on it turns together */
+kv-mascot button svg { filter: hue-rotate(var(--kk-hue, 0deg)); transition: transform .18s cubic-bezier(.34, 1.56, .64, 1), filter .8s cubic-bezier(.2, .8, .2, 1); }
+
+/* Kaikai has room for both feet in the About panel. Only the footer sits on an edge. */
+#bunglon .ab-chameleon__stage { align-self: center; padding-bottom: clamp(24px, 3vw, 48px); }
+#bunglon .ab-chameleon__stage kv-mascot {
+  width: min(100%, 348px);
+  margin: 0;
+  grid-template-rows: 88px auto;
+}
+#bunglon .ab-chips { gap: 6px; }
+#bunglon .ab-chip { padding-inline: clamp(9px, 1vw, 15px); }
+#bunglon kv-mascot .kv-bubble { font-size: 16px; }
+
+@media (max-width: 380px) {
+  #bunglon .ab-chips { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  #bunglon .ab-chips span { grid-column: 1 / -1; }
+  #bunglon kv-mascot .kv-bubble { font-size: 14px; padding: 9px 12px; }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  #bunglon .ab-chameleon__stage { grid-template-columns: minmax(112px, 1fr) minmax(0, 2fr); align-items: center; }
+  #bunglon .ab-chips { flex-direction: column; }
+  #bunglon .ab-chip { width: 100%; max-width: 150px; }
+  #bunglon .ab-chameleon__stage kv-mascot { width: min(100%, 54svh); grid-template-rows: 74px auto; }
+  #bunglon kv-mascot .kv-bubble { padding: 8px 12px; font-size: 14px; }
+}
+
+/* A stable upright frame keeps the close button and captions independent of the swing. */
+.kv-float {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: clamp(90px, 10vw, 126px);
+  aspect-ratio: 745 / 835;
+  z-index: 45;
+  user-select: none;
+  -webkit-user-select: none;
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: translate .38s cubic-bezier(.18,.8,.24,1), opacity .18s;
+}
+.kv-float.is-on { visibility: visible; opacity: 1; pointer-events: auto; }
+.kv-float.is-dragging { transition: none; }
+.kv-float kv-mascot { display: block; }
+.kv-float:not(.is-on) kv-mascot { display: none; }
+.kv-float kv-mascot button {
+  contain: layout;
+  overflow: visible;
+  touch-action: none;
+  cursor: grab;
+  transform-origin: var(--pivot, 50% 48%);
+  rotate: var(--swing, 0deg);
+  filter: drop-shadow(0 5px 4px rgba(16,35,40,.18));
+}
+.kv-float.is-dragging kv-mascot button { cursor: grabbing; }
+.kv-float.is-peeking .kv-float__close,
+.kv-float.is-peeking .kv-bubble { display: none; }
+.kv-float.is-peeking { pointer-events: none; }
+.kv-float.is-peeking kv-mascot {
+  pointer-events: auto;
+  clip-path: inset(4% -18% 16%);
+}
+.kv-float.is-peeking kv-mascot button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.kv-float.is-peeking:has(button:focus-visible)::after {
+  content: "";
+  position: absolute;
+  inset: 4% -12% 16%;
+  border: 3px solid #102328;
+  outline: 2px solid #fffdf1;
+  border-radius: 34px;
+}
+.kv-float.is-peeking kv-mascot button:focus-visible { outline: none; }
+.kv-float [data-part="body"] > :not([data-part="head"]) { transition: opacity .16s ease; }
+.kv-float.is-peeking [data-part="body"] > :not([data-part="head"]) { opacity: 0; }
+.kv-float__hands {
+  position: absolute;
+  top: 10%;
+  left: 60%;
+  width: 16%;
+  height: auto;
+  filter: hue-rotate(var(--kk-hue, 0deg));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .1s ease, filter .8s ease;
+}
+.kv-float[data-side="r"] .kv-float__hands { left: auto; right: 60%; top: 17%; scale: -1 1; }
+.kv-float.is-peeking .kv-float__hands { opacity: 1; transition-delay: .24s, 0s; }
+/* The grip stays on the pointer while the ground shadow falls away below it. */
+kv-mascot[data-pose="fly"]::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 22%;
+  width: 56%;
+  height: 6%;
+  pointer-events: none;
+  border-radius: 50%;
+  background: #102328;
+  opacity: 0;
+  transform: scale(.95);
+}
+@media (prefers-reduced-motion: no-preference) {
+  kv-mascot[data-pose="fly"]::before {
+    transition: transform .24s ease-out, opacity .18s ease-out;
+  }
+  kv-mascot[data-pose="fly"].is-held::before {
+    opacity: .22;
+    transform: translateY(380%) scale(.72);
+  }
+  .kv-float kv-mascot[data-pose="fly"].is-held::before {
+    transform: translateY(535%) scale(.66);
+  }
+  kv-mascot[data-pose="fly"] button {
+    transition: scale .25s ease-out, transform-origin .24s ease-out;
+  }
+  kv-mascot[data-pose="fly"].is-held button {
+    scale: 1.07 calc(1.15 + var(--pull, 0));
+    transition: scale .13s ease-out, transform-origin .09s ease-out;
+  }
+}
+.kv-float kv-mascot .kv-bubble {
+  position: absolute;
+  bottom: calc(100% + 16px);
+  right: 0;
+  width: max-content;
+  max-width: min(214px, 75vw);
+  padding: 10px 14px;
+  font-size: 14px;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+}
+.kv-float[data-side="l"] kv-mascot .kv-bubble { right: auto; left: 0; }
+.kv-float[data-side="l"] kv-mascot .kv-bubble::after { left: 28px; }
+.kv-float[data-side="r"] kv-mascot .kv-bubble::after { left: auto; right: 28px; }
+.kv-float__close {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #fffdf1;
+  background: #102328;
+  color: #fffdf1;
+  font: 500 21px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.kv-float[data-side="l"] .kv-float__close { right: auto; left: -6px; }
+@media (max-width: 1023px) {
+  .kv-float__close { top: -18px; }
+  .kv-float kv-mascot .kv-bubble { bottom: calc(100% + 26px); }
+}
+.kv-float.is-dragging .kv-float__close,
+.kv-float.is-dragging kv-mascot .kv-bubble { visibility: hidden; }
+kv-mascot[data-pose="fly"] .kk-leg { transform-box: fill-box; transform-origin: 50% 15%; }
+kv-mascot[data-pose="fly"] .kk-leg-l { transform: rotate(28deg); }
+kv-mascot[data-pose="fly"] .kk-leg-r { transform: rotate(-20deg); }
+@media (prefers-reduced-motion: reduce) {
+  .kv-float, kv-mascot button svg, .kv-float__hands,
+  .kv-float [data-part="body"] > :not([data-part="head"]) { transition: none; }
+}
+
+/* Keep the wood unfiltered. The climbing limbs share the body palette. */
+.kv-float kv-mascot button svg { overflow: visible; filter: none; }
+.kv-float [data-part="body"], .kv-float .kk-skin {
+  filter: hue-rotate(var(--kk-hue, 0deg));
+  transition: filter .8s cubic-bezier(.2, .8, .2, 1);
+}
+.kv-float .kk-lower > [data-part="feet"],
+.kv-float .kk-lower [data-stance="fly"],
+.kv-float:is(.is-peeking, .is-dragging, .is-landing) .kk-perch { display: none; }
+.kv-float:is(.is-dragging, .is-landing) .kk-lower > [data-part="feet"],
+.kv-float:is(.is-dragging, .is-landing) .kk-lower [data-stance="fly"] { display: inline; }
+.kv-float .kk-perch { pointer-events: none; }
+.kv-float [data-touch] { pointer-events: visiblePainted; }
+.kv-float .kk-perch [opacity="0"] { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .kv-float [data-part="body"], .kv-float .kk-skin { transition: none; }
+}

@@ -1,0 +1,114 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "design/contoh/mascot/mascot.css",
+          "design/mascot/mascot.css"
+        ],
+        "createdAt": "2026-12-20T12:44:48.650Z",
+        "reason": "Agent: the two angled strokes form the cartoon speech bubble pointer in the mascot stylesheet and its generated copy."
+      },
+      {
+        "rule": "shape-assembled-illustration",
+        "value": "*",
+        "files": [
+          "design/contoh/index.html"
+        ],
+        "createdAt": "2026-12-20T12:44:48.743Z",
+        "reason": "Agent: the inline SVG is the custom illustrated chameleon. The interactive eyes, face, tail and hand require separate vector groups."
+      },
+      {
+        "rule": "shape-assembled-illustration",
+        "value": "*",
+        "files": [
+          "design/contoh/anggota.html",
+          "design/contoh/project.html",
+          "design/contoh/tentang.html"
+        ],
+        "createdAt": "2026-12-20T15:09:06.062Z",
+        "reason": "Agent: intentionally illustrated Kaikai, with separate vector groups for gaze, posing and pointer interaction. All flagged scenes are the About and footer characters."
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "design/contoh/anggota.html",
+          "design/contoh/project.html",
+          "design/contoh/tentang.html"
+        ],
+        "createdAt": "2026-12-20T15:09:06.153Z",
+        "reason": "Agent: all matches in these three pages are speech bubbles. Removing just the Kaikai status paragraphs in test copies removed every match."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "design/contoh/anggota.html",
+          "design/contoh/project.html",
+          "design/contoh/tentang.html"
+        ],
+        "createdAt": "2026-12-20T15:09:14.010Z",
+        "reason": "Agent: only the Kaikai panels match. Their inner grid provides 24px to 56px horizontal padding. The About stage has bottom padding, and the footer artwork intentionally meets the lower edge."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "design/contoh/mascot/preview.html",
+          "design/mascot/preview.html"
+        ],
+        "createdAt": "2026-12-20T15:44:13.081Z",
+        "reason": "Agent: browser measurements of the preview form confirm 18 to 54.64px horizontal insets at four widths. Static analysis missed max(18px, 4vw)."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "design/contoh/anggota-detail.html",
+          "design/contoh/kontak.html",
+          "design/contoh/project-genius-unu.html"
+        ],
+        "createdAt": "2026-12-20T15:44:13.170Z",
+        "reason": "Agent: only the Kaikai footer band matched. Its inner grid has measured 24px and 54.64px insets on mobile and desktop. The bust meets the bottom edge intentionally."
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "design/contoh/anggota-detail.html",
+          "design/contoh/kontak.html",
+          "design/contoh/project-genius-unu.html"
+        ],
+        "createdAt": "2026-12-20T15:44:13.251Z",
+        "reason": "Agent: removing only the Kaikai speech bubble paragraph in isolated copies cleared all nested card matches."
+      },
+      {
+        "rule": "shape-assembled-illustration",
+        "value": "*",
+        "files": [
+          "design/contoh/anggota-detail.html",
+          "design/contoh/kontak.html",
+          "design/contoh/mascot/preview.html",
+          "design/contoh/project-genius-unu.html",
+          "design/mascot/preview.html"
+        ],
+        "createdAt": "2026-12-20T15:44:13.332Z",
+        "reason": "Agent: these SVGs are Kaikai artwork with separate animated body parts in the motion preview and shared footer."
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "public/kit/mascot/mascot.css"
+        ],
+        "createdAt": "2026-12-20T19:30:24.593Z",
+        "reason": "Agent: lines 50 and 51 draw the rotated speech bubble pointer on .kv-bubble::after. The Nuxt stylesheet is byte-identical to both approved mascot sources."
+      }
+    ]
+  }
+}

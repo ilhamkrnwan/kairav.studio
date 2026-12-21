@@ -1,1376 +1,333 @@
 <script setup lang="ts">
-import FaqAccordionSection from '~/components/sections/FaqAccordionSection.vue'
-import AppButton from '~/components/common/AppButton.vue'
-import AppBadge from '~/components/common/AppBadge.vue'
-import { contributors } from '~/data/contributors'
+definePageMeta({ kit: ['mascot/float.js', 'tentang.js'] })
 
+const { t } = useI18n()
 const localePath = useLocalePath()
 
-const { setPageSeo } = useSeoSchema()
-
-setPageSeo({
-  title: 'About Studio — Philosophy, Craft & Architecture',
-  description: 'Learn about Kairav Studio: our design-led engineering ethos, open-source mindset, 4-stage studio evolution, and commitment to sub-100ms web systems in Yogyakarta.',
-  image: 'https://kairavstudio.com/og-image.jpg'
+useHead({ title: () => t('About') })
+useSeoMeta({
+  description: () => t('Kairav Studio is a small team of developers that adapts to your project: how we work from your story to launch, and why our mascot is a chameleon.'),
+  ogTitle: () => t('About Kairav Studio'),
+  ogDescription: () => t('How Kairav Studio works, and why our mascot is a chameleon.')
 })
-
-const studioValues = [
-  {
-    num: '01',
-    tag: 'Simplicity',
-    title: 'Clarity Before Complexity',
-    desc: 'We reject premature abstractions, unnecessary dependencies, and framework theater. The simplest, most transparent architecture that solves the problem is always superior.',
-    points: [
-      'Zero unnecessary npm dependencies',
-      'Readable, self-documenting codebases',
-      'Predictable state without cognitive overhead'
-    ]
-  },
-  {
-    num: '02',
-    tag: 'Latency',
-    title: 'Performance as Brand Authority',
-    desc: 'Speed is not just a technical metric; it is the visceral first impression of your company. Sub-100ms response times communicate precision, engineering respect, and credibility.',
-    points: [
-      '100/100 target Core Web Vitals',
-      'Sub-100ms server response & edge delivery',
-      'Minimal main-thread JavaScript execution'
-    ]
-  },
-  {
-    num: '03',
-    tag: 'Openness',
-    title: 'Open Source Spirit & Total IP Ownership',
-    desc: 'We build in the open. Our engineering patterns are publicly inspectable, our utilities are shared, and clients retain 100% ownership of their repositories with zero proprietary vendor lock-in.',
-    points: [
-      'Public repositories & open source contributions',
-      'Clean handoff documentation for your team',
-      'Zero proprietary CMS or closed-source lock-in'
-    ]
-  }
-]
-
-const studioMilestones = [
-  {
-    year: '2022',
-    phase: 'PHASE 01',
-    title: 'The Inception & Lab Formation',
-    desc: 'Founded in Yogyakarta as an independent engineering lab by senior developers who were tired of agency bureaucracy and sluggish, bloated websites.',
-    achievement: 'First 10 bespoke web systems shipped.',
-    image: 'https://framerusercontent.com/images/aHX2BnKMKr0LkJqGw1RcII9s5bQ.png?width=1376&height=768'
-  },
-  {
-    year: '2023',
-    phase: 'PHASE 02',
-    title: 'Fullstack Systems & Mobile Expansion',
-    desc: 'Expanded capabilities into cross-platform mobile apps (React Native/Expo), real-time SQLite syncing, and hardened API architectures.',
-    achievement: 'Shipped flagship BioLearn mobile platform.',
-    image: 'https://framerusercontent.com/images/2PmXnNCt00qT9vzYVb3QaUnf4zw.png?width=1376&height=768'
-  },
-  {
-    year: '2024',
-    phase: 'PHASE 03',
-    title: 'Open Source Initiatives & Community Impact',
-    desc: 'Launched community-driven open source systems including MasjidFlow, scaling to thousands of active users with robust offline capabilities.',
-    achievement: 'MasjidFlow active deployments in 20+ communities.',
-    image: 'https://framerusercontent.com/images/XjlU11jxUwW1F9YareI2KWN9h7U.png?width=1376&height=768'
-  },
-  {
-    year: '2025–2026',
-    phase: 'PHASE 04',
-    title: 'The Architectural Blueprint Era',
-    desc: 'Pioneered the Clonix blueprint design system, sub-100ms static pipelines, and Generative Engine Optimization (GEO) for global ambitious brands.',
-    achievement: '50+ Shipped Systems · 100% Senior Pod Model.',
-    image: 'https://framerusercontent.com/images/9zKvRtHkgdsk6GrAEumhiKXosI.png?width=1376&height=768'
-  }
-]
-
-const agencyComparison = [
-  {
-    dimension: 'Team Composition',
-    traditional: 'Senior pitch team handsoff to junior contractors',
-    kairav: '100% Senior engineers writing every commit'
-  },
-  {
-    dimension: 'Turnaround Time',
-    traditional: '3 to 6 months weighed down by bureaucratic reviews',
-    kairav: '2 to 4 weeks for brand systems; 4 to 8 for web apps'
-  },
-  {
-    dimension: 'Technology Stack',
-    traditional: 'Bloated WordPress, heavy Webflow, or brittle page-builders',
-    kairav: 'Zero-bloat Nuxt, TypeScript, and modern edge runtimes'
-  },
-  {
-    dimension: 'Client Communication',
-    traditional: 'Indirect telephone games through junior account managers',
-    kairav: 'Direct Slack channel and weekly async Loom walkthroughs'
-  },
-  {
-    dimension: 'Code Ownership',
-    traditional: 'Proprietary plugin ecosystems and host lock-in',
-    kairav: '100% Clean GitHub repo ownership with full documentation'
-  }
-]
-
-const aboutFaqs = [
-  {
-    q: 'What makes Kairav Studio different from typical digital agencies?',
-    a: 'We are an engineering-led collective, not an account-management agency. You work directly with senior architects who write and review your code. We don\'t mark up junior developer hours, and we don\'t build on fragile, sluggish page builders. Every project is built for longevity and performance.'
-  },
-  {
-    q: 'Where is Kairav Studio located, and how do you work with remote clients?',
-    a: 'Our core team is based in Yogyakarta, Indonesia (UTC+7 / Western Indonesia Time). We are built from the ground up for asynchronous remote collaboration — working seamlessly with clients across Asia-Pacific (Singapore, Australia, Japan), EMEA, and North America using Slack, Linear, GitHub, and Loom.'
-  },
-  {
-    q: 'What does \'Open Source Spirit\' mean for client work?',
-    a: 'It means absolute transparency. We build with modern, open standards (Nuxt, TypeScript, Tailwind, Node.js) instead of proprietary black boxes. You own 100% of the repository, assets, and design tokens upon completion. Any developer on your team can easily read, modify, and deploy the code.'
-  },
-  {
-    q: 'Do you offer post-launch support and long-term partnerships?',
-    a: 'Yes. Every build includes a 30-day post-launch warranty period covering any bug fixes or adjustments. For ongoing feature development and performance monitoring, we offer flexible monthly engineering retainers.'
-  },
-  {
-    q: 'How can I learn more about the engineers building the projects?',
-    a: 'You can explore our dedicated Teams page, which showcases full profiles, technical specializations, GitHub repositories, and past project impact for each of our core leads.'
-  }
-]
 </script>
 
 <template>
-  <main class="about-page-main">
-    <!-- ═══════════════════════════════════════════════════════════════════════ -->
-    <!-- 1. HERO BAND (Dark Blueprint Architecture)                             -->
-    <!-- ═══════════════════════════════════════════════════════════════════════ -->
-    <section class="about-hero-section" aria-label="About Kairav Studio Overview">
-      <!-- Background Rotating Watermark -->
-      <div class="hero-watermark" aria-hidden="true">
-        <svg viewBox="0 0 100 100" fill="none" class="rotor-svg">
-          <path
-            d="M50 0C50 27.6142 27.6142 50 0 50C27.6142 50 50 72.6142 50 100C50 72.6142 72.6142 50 100 50C72.6142 50 50 27.6142 50 0Z"
-            fill="currentColor"
-          />
+<!-- About page: the studio voice opens, Kaikai lives in the middle section (colour changes per service) and a floating
+     Kaikai (kit mascot/float.js) follows from there; no studio history (F7) and no member list here. -->
+<main id="top">
+  <section class="section ab-hero" aria-labelledby="ab-h">
+    <div class="wrap ab-hero__c">
+      <span class="pill"><span class="dot" aria-hidden="true"></span>{{ $t('About Kairav Studio') }}</span>
+      <h1 id="ab-h">{{ $t('A team that adapts to your project') }}</h1>
+      <p class="ab-lead">{{ $t('How we work, who gets involved, and why our mascot is a chameleon.') }}</p>
+      <div class="ab-hub" aria-hidden="true">
+        <svg class="kv-hub__lines" viewBox="0 0 760 180">
+          <path d="M380 0V88"/><path d="M380 0V60H70V112"/><path d="M380 0V60H230V112"/><path d="M380 0V60H530V112"/><path d="M380 0V60H690V112"/>
+          <path class="kv-flow" pathLength="100" d="M380 0V88" style="--i:4"/><path class="kv-flow" pathLength="100" d="M380 0V60H70V112" style="--i:0"/><path class="kv-flow" pathLength="100" d="M380 0V60H230V112" style="--i:1"/><path class="kv-flow" pathLength="100" d="M380 0V60H530V112" style="--i:2"/><path class="kv-flow" pathLength="100" d="M380 0V60H690V112" style="--i:3"/>
         </svg>
+        <span class="ab-hub__core"><img src="/logo.png" alt="" width="64" height="64"></span>
+        <span class="ab-hub__side" style="--x:9.211%"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg><b>{{ $t('Websites') }}</b></span><span class="ab-hub__side" style="--x:30.263%"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg><b>{{ $t('Integration') }}</b></span><span class="ab-hub__side" style="--x:69.737%"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/></svg><b>AI</b></span><span class="ab-hub__side" style="--x:90.789%"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg><b>IoT</b></span>
       </div>
+    </div>
+  </section>
 
-      <div class="about-container">
-        <!-- Corner Crosshairs -->
-        <span class="grid-cross cross--tl" aria-hidden="true">+</span>
-        <span class="grid-cross cross--tr" aria-hidden="true">+</span>
+  <section class="section statement" id="kenali" data-moment="word-highlight" :aria-label="$t('Get to know Kairav Studio')">
+    <div class="wrap">
+      <p class="t-label">{{ $t('Get to know Kairav Studio') }}</p>
+      <p class="mo-wh__text">{{ $t('Kairav Studio is a team of developers from Sleman, Yogyakarta. We build websites, system integration, AI adoption, and IoT') }} <strong>{{ $t('from the first chat to after launch') }}</strong>. {{ $t('Each project is handled by the members whose skills fit it best. The details and cost are sent in writing before we start, you can see the progress through regular demos, and after launch you choose who looks after it.') }}</p>
+    </div>
+  </section>
 
-        <!-- Top Blueprint Telemetry Bar -->
-        <div class="blueprint-meta-bar" aria-hidden="true">
-          <div class="blueprint-meta-left">
-            <span class="blueprint-mono">ABOUT US</span>
-          </div>
-          <div class="blueprint-meta-right">
-            <span class="blueprint-mono">YOGYAKARTA, ID</span>
-          </div>
-        </div>
-
-        <div class="band-row hero-row">
-          <!-- Left Rail -->
-          <aside class="band-rail">
-            <div class="rail-tag">
-              Studio Dossier
-            </div>
-
-            <div class="rail-live-badge">
-              Design-Led Engineering
-            </div>
-
-            <!-- Rating Pill -->
-            <div class="rating-badge">
-              <div class="rating-star-box">
-                <span class="star-icon">★</span>
-                <span class="rating-val">4.9</span>
-              </div>
-              <span class="rating-sub">50+ Shipped Systems</span>
-            </div>
-
-            <div class="rail-spec-box">
-              <span class="spec-label">STUDIO ETHOS</span>
-              <span class="spec-value">Substance Over Hype</span>
-              <span class="spec-detail">We reject disposable digital marketing fluff. We build durable, fast software.</span>
-            </div>
-
-            <div class="rail-spec-box">
-              <span class="spec-label">HEADQUARTERS</span>
-              <span class="spec-value">Yogyakarta, ID</span>
-              <span class="spec-detail">Creative & engineering hub in Central Java, collaborating globally.</span>
-            </div>
-          </aside>
-
-          <!-- Main Hero Stage -->
-          <div class="band-main">
-            <div class="hero-header-wrap">
-              <span class="hero-eyebrow">THE KAIRAV MANIFESTO</span>
-              <h1 class="hero-title">
-                Design-Led Craft. <span class="hero-highlight">Engineered for Permanence.</span>
-              </h1>
-              <p class="hero-desc">
-                Kairav Studio was founded to bridge the divide between high-end visual aesthetics and rock-solid technical execution. We build digital platforms that feel considered, load in milliseconds, and remain maintainable as organizations scale.
-              </p>
-            </div>
-
-            <!-- Guarantees & Operating Commitments Strip -->
-            <div class="hero-standards-strip">
-              <div class="standard-chip">
-                <span class="chip-val">Static-First Core</span>
-                <span class="chip-sub">Zero-JS default hydration for instant page loads.</span>
-              </div>
-              <div class="standard-chip">
-                <span class="chip-val">Design System Rigor</span>
-                <span class="chip-sub">Coherent tokens spanning web, brand, and mobile.</span>
-              </div>
-              <div class="standard-chip">
-                <span class="chip-val">SEO & GEO Ready</span>
-                <span class="chip-sub">Structured for both Google search & AI engine retrieval.</span>
-              </div>
-              <div class="standard-chip">
-                <span class="chip-val">Direct Accountability</span>
-                <span class="chip-sub">Direct access to senior leads with zero account layers.</span>
-              </div>
-            </div>
-
-            <!-- Action buttons -->
-            <div class="hero-action-row">
-              <AppButton to="#philosophy" variant="lime">
-                Explore Our Philosophy
-              </AppButton>
-
-              <AppButton :to="localePath('/works')" variant="outline" :show-arrow="false">
-                <span>View Shipped Systems</span>
-              </AppButton>
-            </div>
-
-            <!-- Architectural Studio Blueprint Media Frame -->
-            <div class="about-hero-media-frame">
-              <span class="frame-tag">STUDIO BLUEPRINT · ARCHITECTURAL CRAFT</span>
-              <span class="frame-cross cross--tl" aria-hidden="true">+</span>
-              <span class="frame-cross cross--tr" aria-hidden="true">+</span>
-              <span class="frame-cross cross--bl" aria-hidden="true">+</span>
-              <span class="frame-cross cross--br" aria-hidden="true">+</span>
-              <img
-                src="https://framerusercontent.com/images/1Kse6ZxZaIqYjLtJebeRYG2G8s.png?width=1376&height=768"
-                alt="Kairav Studio architectural interface craftsmanship"
-                class="about-hero-img"
-                loading="eager"
-                width="1376"
-                height="768"
-              />
-              <div class="frame-caption">
-                <div class="caption-left">
-                  <span class="caption-id">SPEC · ZERO BLOAT · STATIC CORE</span>
-                  <span class="caption-sep">·</span>
-                  <span class="caption-status">BUILT IN YOGYAKARTA</span>
-                </div>
-                <div class="caption-right">
-                  <span class="caption-tech">NUXT 4 · TYPESCRIPT · EDGE RUNTIME</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bottom Corner Crosshairs -->
-        <span class="grid-cross cross--bl" aria-hidden="true">+</span>
-        <span class="grid-cross cross--br" aria-hidden="true">+</span>
+  <section class="section" id="alur" aria-labelledby="alur-h">
+    <div class="wrap ab-flow">
+      <div class="ab-flow__head">
+        <span class="pill">{{ $t('Project flow') }}</span>
+        <h2 id="alur-h">{{ $t('From your story to a system that runs') }}</h2>
+        <p>{{ $t('The same seven steps for every project. Open each step to see what happens; the label shows who moves.') }}</p>
       </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════════════════════════════════ -->
-    <!-- 2. STUDIO PHILOSOPHY & VALUES (Light Canvas #f8f5ec)                   -->
-    <!-- ═══════════════════════════════════════════════════════════════════════ -->
-    <section class="philosophy-section" id="philosophy" aria-label="Studio Philosophy and Values">
-      <div class="about-container container-light">
-        <!-- Top Corner Crosshairs -->
-        <span class="grid-cross cross--tl cross-dark" aria-hidden="true">+</span>
-        <span class="grid-cross cross--tr cross-dark" aria-hidden="true">+</span>
-
-        <div class="band-row">
-          <!-- Left Rail -->
-          <aside class="band-rail rail-light">
-            <div class="rail-tag rail-tag--dark">
-              Core Values
+      <div class="ab-steps">
+        <details class="ab-step" name="alur" data-step="1" open>
+          <summary><span class="ab-step__n" aria-hidden="true">01</span><span class="ab-step__t">{{ $t('Story') }} <span class="ab-step__who">{{ $t('You') }}</span></span><span class="ab-step__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+          <div class="ab-step__body">
+            <p>{{ $t('Send an email to') }} <a :href="`mailto:${site.email}`">{{ site.email }}</a>: {{ $t('what you want to build, who it is for, and when you need it.') }}</p>
+            <div class="ab-scene b-art ab-sc-mail" aria-hidden="true">
+              <div class="ab-mail">
+                <p class="ab-mail__to">{{ $t('To') }} <b>{{ site.email }}</b></p>
+                <p class="ab-mail__sub">{{ $t('I want a website for my shop') }}</p>
+                <span class="ab-ln" style="--w:92%;--d:.25s"></span><span class="ab-ln" style="--w:74%;--d:.5s"></span><span class="ab-ln" style="--w:84%;--d:.75s"></span>
+                <span class="ab-mail__send"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>{{ $t('Send') }}</span>
+              </div>
             </div>
-
-            <div class="rail-pill">
-              Engineering Standards
+          </div>
+        </details>
+        <details class="ab-step" name="alur" data-step="2">
+          <summary><span class="ab-step__n" aria-hidden="true">02</span><span class="ab-step__t">{{ $t('Talk') }} <span class="ab-step__who">{{ $t('Together') }}</span></span><span class="ab-step__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+          <div class="ab-step__body">
+            <p>{{ $t('We map out what you need, who will use it, and any limits, over chat or an online meeting.') }}</p>
+            <div class="ab-scene b-art ab-sc-chat" aria-hidden="true">
+              <p class="ab-bub" style="--d:.1s">{{ $t('Who will use it?') }}</p>
+              <p class="ab-bub ab-bub--you" style="--d:.9s">{{ $t('Customers and the shop admin') }}</p>
+              <p class="ab-bub" style="--d:1.7s">{{ $t('Does it need to connect to WhatsApp?') }}</p>
+              <p class="ab-bub ab-bub--you" style="--d:2.5s">{{ $t('Yes, for order updates') }}</p>
             </div>
-
-            <div class="about-meta-note">
-              <span class="meta-label">DISCIPLINE</span>
-              <span class="meta-val">03 Axioms</span>
-              <span class="meta-desc">Core convictions that guide our architecture and team decisions.</span>
+          </div>
+        </details>
+        <details class="ab-step" name="alur" data-step="3">
+          <summary><span class="ab-step__n" aria-hidden="true">03</span><span class="ab-step__t">{{ $t('Details') }} <span class="ab-step__who">{{ $t('Us') }}</span></span><span class="ab-step__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+          <div class="ab-step__body">
+            <p>{{ $t('We send the scope, time estimate, and cost in writing before any work starts.') }}</p>
+            <div class="ab-scene b-art ab-sc-doc" aria-hidden="true">
+              <div class="ab-doc">
+                <p class="ab-doc__title">{{ $t('Project details') }}</p>
+                <p class="ab-doc__row" style="--d:.3s"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ $t('Scope') }}</p>
+                <p class="ab-doc__row" style="--d:.8s"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ $t('Time estimate') }}</p>
+                <p class="ab-doc__row" style="--d:1.3s"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ $t('Cost') }}</p>
+                <span class="ab-doc__tag" style="--d:1.9s">{{ $t('Sent in writing') }}</span>
+              </div>
             </div>
-          </aside>
-
-          <!-- Right Main Column -->
-          <div class="band-main main-light">
-            <div class="matrix-header-wrap">
-              <span class="matrix-eyebrow">01 · OPERATING PRINCIPLES</span>
-              <h2 class="matrix-title">How We Think, Design, and Ship.</h2>
-              <p class="matrix-desc">
-                We believe the best digital work is born from restraint, deep technical grounding, and honest collaboration with our clients.
-              </p>
+          </div>
+        </details>
+        <details class="ab-step" name="alur" data-step="4">
+          <summary><span class="ab-step__n" aria-hidden="true">04</span><span class="ab-step__t">{{ $t('Build the team') }} <span class="ab-step__who">{{ $t('Us') }}</span></span><span class="ab-step__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+          <div class="ab-step__body">
+            <p>{{ $t('Only the members whose skills are needed take part. You know exactly who is working on it.') }}</p>
+            <div class="ab-scene b-art ab-sc-team" aria-hidden="true">
+              <span class="ab-pick" style="--d:.2s"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>{{ $t('UI designer') }}</span>
+              <span class="ab-pick ab-pick--off"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>Backend</span>
+              <span class="ab-pick" style="--d:.7s"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Frontend</span>
+              <span class="ab-pick ab-pick--off"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/></svg>AI</span>
+              <span class="ab-pick ab-pick--off"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>IoT</span>
+              <span class="ab-pick ab-pick--off"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"/></svg>{{ $t('Integration') }}</span>
+              <p class="ab-sc-team__note" style="--d:1.2s">{{ $t('Only the roles that are needed take part') }}</p>
             </div>
-
-            <!-- 3 Values Grid -->
-            <div class="values-cards-grid">
-              <article v-for="val in studioValues" :key="val.num" class="value-card">
-                <div class="value-top-row">
-                  <span class="value-number">{{ val.num }}</span>
-                  <span class="value-tag-pill">{{ val.tag }}</span>
-                </div>
-
-                <h3 class="value-card-title">{{ val.title }}</h3>
-                <p class="value-card-desc">{{ val.desc }}</p>
-
-                <div class="value-points-list">
-                  <div v-for="pt in val.points" :key="pt" class="value-point-item">
-                    <span class="point-bullet">›</span>
-                    <span class="point-text">{{ pt }}</span>
+          </div>
+        </details>
+        <details class="ab-step" name="alur" data-step="5">
+          <summary><span class="ab-step__n" aria-hidden="true">05</span><span class="ab-step__t">{{ $t('Build') }} <span class="ab-step__who">{{ $t('Together') }}</span></span><span class="ab-step__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+          <div class="ab-step__body">
+            <p>{{ $t('Regular demos let you see the results and correct the direction early.') }}</p>
+            <div class="ab-scene b-art ab-sc-build" aria-hidden="true">
+              <div class="sv-web">
+                <div class="sv-browser">
+                  <div class="sv-top"><i></i><i></i><i></i><span class="sv-url">{{ $t('yourname.com') }}</span></div>
+                  <div class="sv-page">
+                    <span class="sv-logo"></span>
+                    <span class="sv-h" style="--w:78%;--d:0s"></span>
+                    <span class="sv-h" style="--w:56%;--d:.25s"></span>
+                    <span class="sv-cta">{{ $t('Start') }}</span>
+                    <div class="sv-tiles"><i style="--d:0s"></i><i style="--d:.12s"></i><i style="--d:.24s"></i></div>
                   </div>
                 </div>
-              </article>
+                <svg class="sv-cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z"/></svg>
+              </div>
+              <span class="ab-demo" style="--d:1s">{{ $t("This week's demo") }}</span>
             </div>
           </div>
-        </div>
-
-        <!-- Bottom Corner Crosshairs -->
-        <span class="grid-cross cross--bl cross-dark" aria-hidden="true">+</span>
-        <span class="grid-cross cross--br cross-dark" aria-hidden="true">+</span>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════════════════════════════════ -->
-    <!-- 3. FOUNDER & LEADERSHIP DOSSIER (Dark Canvas #07080b)                  -->
-    <!-- ═══════════════════════════════════════════════════════════════════════ -->
-    <section class="founder-section" aria-label="Founder and Leadership">
-      <div class="about-container">
-        <!-- Top Corner Crosshairs -->
-        <span class="grid-cross cross--tl" aria-hidden="true">+</span>
-        <span class="grid-cross cross--tr" aria-hidden="true">+</span>
-
-        <div class="band-row">
-          <!-- Left Rail -->
-          <aside class="band-rail">
-            <div class="rail-tag">
-              Leadership
-            </div>
-
-            <div class="rail-live-badge">
-              Founder Statement
-            </div>
-
-            <div class="rail-spec-box">
-              <span class="spec-label">LEADERSHIP ROLE</span>
-              <span class="spec-value">Inisiator & Lead</span>
-              <span class="spec-detail">Guiding technical delivery, architectural standards, and studio culture.</span>
-            </div>
-          </aside>
-
-          <!-- Right Main Column -->
-          <div class="band-main">
-            <div class="founder-dossier-card">
-              <div class="founder-photo-frame">
-                <img
-                  src="https://github.com/ilhamkrnwan.png"
-                  alt="Ilham Kurniawan - Founder & Lead Engineer at Kairav Studio"
-                  class="founder-portrait"
-                  width="220"
-                  height="220"
-                  loading="lazy"
-                />
-              </div>
-
-              <div class="founder-content-block">
-                <div class="founder-role-tag">
-                  <span>STUDIO INISIATOR & SYSTEM ARCHITECT</span>
-                </div>
-
-                <h3 class="founder-full-name">Ilham Kurniawan</h3>
-
-                <blockquote class="founder-statement">
-                  “We started Kairav Studio because we were tired of seeing great brands settle for forgettable, sluggish websites built on bloated page builders. Every build we take on is a commitment to senior craft, speed, and lasting architectural value.”
-                </blockquote>
-
-                <p class="founder-bio-text">
-                  Fullstack web and mobile developer who shapes product direction, visual systems, and technical delivery across the studio's projects. Specializing in zero-hydration static engines, modern edge deployments, and accessible design tokens.
-                </p>
-
-                <div class="founder-meta-links">
-                  <a href="https://github.com/ilhamkrnwan" target="_blank" rel="noopener noreferrer" class="founder-link">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-                    </svg>
-                    <span>@ilhamkrnwan</span>
-                  </a>
-
-                  <a href="https://ilhamkrnwan.my.id" target="_blank" rel="noopener noreferrer" class="founder-link">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                      <polyline points="15 3 21 3 21 9"/>
-                      <line x1="10" x2="21" y1="14" y2="3"/>
-                    </svg>
-                    <span>Portfolio Site</span>
-                  </a>
-
-                  <NuxtLink :to="localePath('/teams')" class="teams-page-btn">
-                    <span>Meet Entire Core Roster ({{ contributors.length }} Leads)</span>
-                    <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M3 8h10M9 4l4 4-4 4"/>
-                    </svg>
-                  </NuxtLink>
-                </div>
+        </details>
+        <details class="ab-step" name="alur" data-step="6">
+          <summary><span class="ab-step__n" aria-hidden="true">06</span><span class="ab-step__t">{{ $t('Launch') }} <span class="ab-step__who">{{ $t('Us') }}</span></span><span class="ab-step__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+          <div class="ab-step__body">
+            <p>{{ $t('The system is set up on your server or one you choose, then we check it together before it goes into use.') }}</p>
+            <div class="ab-scene b-art ab-sc-live" aria-hidden="true">
+              <div class="ab-live">
+                <p class="ab-live__url">{{ $t('yourname.com') }}</p>
+                <span class="ab-live__bar"><i></i></span>
+                <p class="ab-live__ok"><i></i>{{ $t('Online, ready to use') }}</p>
               </div>
             </div>
           </div>
-        </div>
-
-        <!-- Bottom Corner Crosshairs -->
-        <span class="grid-cross cross--bl" aria-hidden="true">+</span>
-        <span class="grid-cross cross--br" aria-hidden="true">+</span>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════════════════════════════════ -->
-    <!-- 4. STUDIO EVOLUTION & TIMELINE (Light Canvas #f8f5ec)                  -->
-    <!-- ═══════════════════════════════════════════════════════════════════════ -->
-    <section class="timeline-section" aria-label="Studio Chronology and Milestones">
-      <div class="about-container container-light">
-        <!-- Top Corner Crosshairs -->
-        <span class="grid-cross cross--tl cross-dark" aria-hidden="true">+</span>
-        <span class="grid-cross cross--tr cross-dark" aria-hidden="true">+</span>
-
-        <div class="band-row">
-          <!-- Left Rail -->
-          <aside class="band-rail rail-light">
-            <div class="rail-tag rail-tag--dark">
-              Chronology
-            </div>
-
-            <div class="rail-pill">
-              2022 to 2026
-            </div>
-
-            <div class="about-meta-note">
-              <span class="meta-label">MILESTONE VOLUME</span>
-              <span class="meta-val">4 Key Eras</span>
-              <span class="meta-desc">From independent research to full-lifecycle production delivery.</span>
-            </div>
-          </aside>
-
-          <!-- Right Main Column -->
-          <div class="band-main main-light">
-            <div class="matrix-header-wrap">
-              <span class="matrix-eyebrow">02 · STUDIO TRAJECTORY</span>
-              <h2 class="matrix-title">From Independent Lab to Production Studio.</h2>
-              <p class="matrix-desc">
-                Our growth has been organic, code-driven, and focused on shipping resilient systems rather than chasing marketing headlines.
-              </p>
-            </div>
-
-            <!-- 4-Stage Timeline Matrix -->
-            <div class="milestones-matrix">
-              <div v-for="m in studioMilestones" :key="m.year" class="milestone-card">
-                <div class="milestone-head">
-                  <span class="milestone-year">{{ m.year }}</span>
-                  <span class="milestone-phase-badge">{{ m.phase }}</span>
-                </div>
-
-                <div class="milestone-media-frame">
-                  <img
-                    :src="m.image"
-                    :alt="m.title"
-                    class="milestone-media-img"
-                    loading="lazy"
-                    width="600"
-                    height="340"
-                  />
-                  <div class="milestone-media-overlay" />
-                  <span class="milestone-era-chip">{{ m.year }} ARCHIVE</span>
-                </div>
-
-                <h3 class="milestone-title">{{ m.title }}</h3>
-                <p class="milestone-desc">{{ m.desc }}</p>
-
-                <div class="milestone-achievement-pill">
-                  <span class="achievement-icon">★</span>
-                  <span class="achievement-text">{{ m.achievement }}</span>
-                </div>
-              </div>
+        </details>
+        <details class="ab-step" name="alur" data-step="7">
+          <summary><span class="ab-step__n" aria-hidden="true">07</span><span class="ab-step__t">{{ $t('After launch') }} <span class="ab-step__who">{{ $t('You') }}</span></span><span class="ab-step__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+          <div class="ab-step__body">
+            <p>{{ $t('Choose: we look after it, hands off, or call us when needed.') }} <a :href="`${localePath('/')}#setelah-rilis`">{{ $t('See all three options') }}</a>.</p>
+            <div class="ab-scene b-art ab-sc-after" aria-hidden="true">
+              <span class="ab-opt" style="--d:.2s"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg>{{ $t('We look after it') }}</span>
+              <span class="ab-opt" style="--d:.6s"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></svg>{{ $t('Hands off') }}</span>
+              <span class="ab-opt" style="--d:1s"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>{{ $t('Call us when needed') }}</span>
             </div>
           </div>
-        </div>
-
-        <!-- Bottom Corner Crosshairs -->
-        <span class="grid-cross cross--bl cross-dark" aria-hidden="true">+</span>
-        <span class="grid-cross cross--br cross-dark" aria-hidden="true">+</span>
+        </details>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ═══════════════════════════════════════════════════════════════════════ -->
-    <!-- 5. COMPARISON MATRIX (Dark Obsidian Canvas #07080b)                    -->
-    <!-- ═══════════════════════════════════════════════════════════════════════ -->
-    <section class="comparison-section" aria-label="Why Choose Kairav Studio">
-      <div class="about-container">
-        <!-- Top Corner Crosshairs -->
-        <span class="grid-cross cross--tl" aria-hidden="true">+</span>
-        <span class="grid-cross cross--tr" aria-hidden="true">+</span>
-
-        <div class="band-row">
-          <!-- Left Rail -->
-          <aside class="band-rail">
-            <div class="rail-tag">
-              Model Contrast
-            </div>
-
-            <div class="rail-live-badge">
-              The Kairav Advantage
-            </div>
-
-            <div class="rail-spec-box">
-              <span class="spec-label">EFFICIENCY RATIO</span>
-              <span class="spec-value">3x Faster Delivery</span>
-              <span class="spec-detail">Zero layers of account managers means rapid feedback loops and pure senior execution.</span>
-            </div>
-          </aside>
-
-          <!-- Right Main Column -->
-          <div class="band-main">
-            <div class="comparison-header-wrap">
-              <span class="comparison-eyebrow">03 · WHY AMBITIOUS TEAMS PARTNER WITH US</span>
-              <h2 class="comparison-title">The Bloated Agency vs The Kairav Collective.</h2>
-              <p class="comparison-desc">
-                We engineered our studio structure to remove the friction points that plague traditional creative agencies.
-              </p>
-            </div>
-
-            <!-- Comparison Table Grid -->
-            <div class="comparison-grid">
-              <div class="comparison-grid-header">
-                <span class="col-head col-dim">DIMENSION</span>
-                <span class="col-head col-agency">TRADITIONAL AGENCY</span>
-                <span class="col-head col-kairav">KAIRAV STUDIO</span>
-              </div>
-
-              <div v-for="row in agencyComparison" :key="row.dimension" class="comparison-row">
-                <div class="cell-dimension">
-                  <span class="dim-tag">{{ row.dimension }}</span>
-                </div>
-                <div class="cell-agency">
-                  <span class="sub-label">TRADITIONAL:</span>
-                  <p class="agency-text">{{ row.traditional }}</p>
-                </div>
-                <div class="cell-kairav">
-                  <span class="sub-label sub-label--lime">KAIRAV:</span>
-                  <p class="kairav-text">{{ row.kairav }}</p>
-                </div>
-              </div>
-            </div>
+  <section class="section" id="bunglon" aria-labelledby="bunglon-h">
+    <div class="wrap">
+      <div class="ab-chameleon">
+        <div class="ab-chameleon__stage">
+          <div class="ab-chips" role="group" :aria-label="$t('Change Kaikai\'s color')">
+            <span>{{ $t('Try changing my color') }}</span>
+            <button type="button" class="ab-chip" data-hue="0deg" data-glow="#55cf62" aria-pressed="true">{{ $t('Websites') }}</button><button type="button" class="ab-chip" data-hue="95deg" data-glow="#3fa7e8" aria-pressed="false">{{ $t('Integration') }}</button><button type="button" class="ab-chip" data-hue="160deg" data-glow="#9a7bf0" aria-pressed="false">AI</button><button type="button" class="ab-chip" data-hue="-75deg" data-glow="#f0b43c" aria-pressed="false">IoT</button>
           </div>
+          <kv-mascot>
+            <p class="kv-bubble" role="status">{{ $t("Hi! I'm Kaikai.") }}</p>
+            <button type="button" disabled :aria-label="$t('Chat with Kaikai, the Kairav chameleon')">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-75 -34 745 835" role="img" :aria-label="$t('Kaikai standing with open arms, introducing Kairav')" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse data-stance="stand" cx="273" cy="753" rx="218" ry="21" fill="#102328" opacity=".15"/>
+  <g data-part="body">
+    <g data-part="tail">
+      <path d="M237 617 C139 702 -57 656 -37 510 C-25 414 115 419 117 516 C119 598 20 590 17 528 C16 503 42 489 60 511" fill="none" stroke="#102328" stroke-width="52"/>
+      <path d="M237 617 C139 702 -57 656 -37 510 C-25 414 115 419 117 516 C119 598 20 590 17 528 C16 503 42 489 60 511" fill="none" stroke="#39bf69" stroke-width="31"/>
+      <path d="M175 655 C62 679 -36 622 -44 540" fill="none" stroke="#209960" stroke-width="12"/>
+      <path d="M-35 482 C-16 441 39 425 77 449" fill="none" stroke="#bdf680" stroke-width="9"/>
+    </g>
+    <g data-part="feet" fill="#55cf62" stroke="#102328" stroke-width="10">
+      <g class="kk-leg kk-leg-l">
+        <path d="M197 603 C162 619 156 674 151 702 C109 700 84 717 87 735 C88 744 98 750 109 749 C116 764 151 761 167 755 C201 757 219 749 218 725 L249 642 Z"/>
+        <path d="M157 698 C162 663 177 627 201 614 L233 643 L215 704 C202 679 182 679 157 698 Z" fill="#20995e" stroke="none"/>
+        <path d="M109 749 C107 737 116 726 134 724 M164 755 C158 744 163 734 175 730" fill="none" stroke-width="7"/>
+      </g>
+      <g class="kk-leg kk-leg-r">
+        <path d="M312 639 L338 713 C337 745 362 753 393 750 C420 757 440 754 451 742 C481 736 466 700 404 694 C400 655 389 612 361 604 Z"/>
+        <path d="M347 709 L326 642 L366 617 C391 649 393 674 398 692 C378 682 354 694 347 709 Z" fill="#20995e" stroke="none"/>
+        <path d="M394 749 C398 736 389 726 379 724 M450 743 C455 732 445 720 428 718" fill="none" stroke-width="7"/>
+      </g>
+    </g>
+    <g data-part="torso">
+      <path d="M158 550 C166 451 210 401 275 399 C344 391 382 455 406 534 C438 632 369 675 286 677 C197 680 141 643 158 550 Z" fill="#55cf62" stroke="#102328" stroke-width="11"/>
+      <path d="M174 511 C203 411 252 398 298 403 C339 408 367 452 381 486 C316 465 245 502 208 545 C185 568 179 613 206 649 C155 624 153 589 174 511 Z" fill="#20995e"/>
+      <path d="M228 599 C227 530 262 473 307 473 C353 473 394 544 395 592 C396 639 352 655 308 655 C259 655 229 639 228 599 Z" fill="#ffe483" stroke="#102328" stroke-width="8"/>
+      <path d="M269 514 C289 508 329 508 346 514 M244 559 C275 548 344 548 378 559 M241 606 C282 593 343 595 382 606" stroke="#efb949" stroke-width="7" fill="none"/>
+      <ellipse cx="193" cy="603" rx="10" ry="9" fill="#259c60"/>
+      <ellipse cx="207" cy="627" rx="7" ry="7" fill="#259c60"/>
+      <g data-stance="stand">
+        <path d="M199 448 C154 449 100 487 111 533 C116 555 149 584 178 588 C197 593 217 595 220 581 C239 578 237 560 225 554 C233 537 216 530 203 534 L182 536 C165 522 169 516 197 501" fill="#62db63" stroke="#102328" stroke-width="10"/>
+        <path d="M115 523 C129 548 154 561 175 563 C174 570 178 580 188 586 C156 579 120 556 115 523 Z" fill="#20995e"/>
+        <path d="M197 558 L224 554 M198 575 L218 581 M179 537 C192 544 188 555 178 560" fill="none" stroke="#102328" stroke-width="7"/>
+        <path d="M128 512 C133 495 147 480 161 476" fill="none" stroke="#cafa80" stroke-width="9"/>
+      </g>
+      <g data-stance="fly" display="none">
+        <path d="M200 478 C140 478 70 440 34 380" fill="none" stroke="#102328" stroke-width="76" stroke-linecap="round"/>
+        <path d="M200 478 C140 478 70 440 34 380" fill="none" stroke="#68de62" stroke-width="56" stroke-linecap="round"/>
+        <path d="M170 462 C120 458 82 432 60 402" fill="none" stroke="#c5f77b" stroke-width="9" stroke-linecap="round"/>
+        <ellipse cx="30" cy="372" rx="42" ry="38" fill="#68de62" stroke="#102328" stroke-width="10"/>
+        <path d="M10 342 C6 364 6 384 12 402 M30 338 C26 362 26 386 32 406 M50 342 C46 364 46 384 52 400" fill="none" stroke="#102328" stroke-width="6"/>
+      </g>
+    </g>
+    <g data-part="wave">
+      <g data-stance="stand">
+        <path d="M370 458 C409 482 435 510 494 480 L508 448 C518 425 543 432 537 456 L533 467 L585 442 C608 431 620 454 602 467 L576 483 L614 474 C636 469 642 494 621 503 L585 519 C557 532 537 542 509 540 C430 593 394 552 380 528" fill="#68de62" stroke="#102328" stroke-width="10"/>
+        <path d="M385 528 C422 552 470 542 509 518 C536 530 567 520 599 507 C567 526 537 538 508 534 C452 573 412 566 385 528 Z" fill="#219d61"/>
+        <path d="M494 480 C505 478 514 484 519 496 M533 467 L548 462" fill="none" stroke="#102328" stroke-width="7"/>
+        <path d="M411 501 C434 514 461 512 479 503" fill="none" stroke="#c5f77b" stroke-width="9"/>
+      </g>
+      <g data-stance="fly" display="none">
+        <path d="M360 478 C420 478 500 440 540 380" fill="none" stroke="#102328" stroke-width="76" stroke-linecap="round"/>
+        <path d="M360 478 C420 478 500 440 540 380" fill="none" stroke="#68de62" stroke-width="56" stroke-linecap="round"/>
+        <path d="M392 462 C440 458 482 432 506 402" fill="none" stroke="#c5f77b" stroke-width="9" stroke-linecap="round"/>
+        <ellipse cx="545" cy="372" rx="42" ry="38" fill="#68de62" stroke="#102328" stroke-width="10"/>
+        <path d="M525 342 C521 364 521 384 527 402 M545 338 C541 362 541 386 547 406 M565 342 C561 364 561 384 567 400" fill="none" stroke="#102328" stroke-width="6"/>
+      </g>
+    </g>
+    <g data-part="head">
+      <path d="M103 209 C80 174 70 130 88 119 C100 111 117 118 144 135 C128 91 136 60 157 61 C174 60 193 73 215 96 C218 39 240 16 265 32 C292 47 309 86 321 129 Z" fill="#22a36b" stroke="#102328" stroke-width="10"/>
+      <path d="M114 181 C137 98 214 64 290 75 C373 86 436 136 452 217 C458 253 481 296 470 341 C456 405 376 448 266 444 C147 441 66 400 68 310 C69 259 95 245 114 181 Z" fill="#70e262" stroke="#102328" stroke-width="11"/>
+      <path d="M78 298 C96 365 180 403 285 404 C372 405 435 376 466 328 C457 400 369 443 266 438 C147 434 66 390 78 298 Z" fill="#229858"/>
+      <path d="M82 319 C86 277 145 270 208 294 C242 307 307 311 353 293 C409 272 462 287 460 327 C458 381 374 422 269 419 C158 416 79 375 82 319 Z" fill="#c6f77d"/>
+      <path d="M160 139 C183 109 217 97 245 95" fill="none" stroke="#c3fa87" stroke-width="12"/>
+      <ellipse cx="268" cy="94" rx="7" ry="6" fill="#c3fa87"/>
+      <path d="M290 81 C309 82 325 88 343 96 C332 114 316 130 308 129 C296 128 303 110 290 81 Z M353 101 C373 111 389 122 401 137 C384 144 359 150 355 141 C352 134 362 124 353 101 Z" fill="#27b563"/>
+      <ellipse cx="263" cy="126" rx="10" ry="11" fill="#26b263"/>
+      <ellipse cx="240" cy="142" rx="6" ry="6" fill="#26b263"/>
+      <g data-part="face">
+        <ellipse cx="142" cy="338" rx="28" ry="15" fill="#ff9974"/>
+        <ellipse cx="402" cy="338" rx="28" ry="15" fill="#ff9974"/>
+        <path d="M132 337 L128 343 M145 337 L141 343 M397 337 L393 343 M410 337 L406 343" stroke="#ed6857" stroke-width="5" fill="none"/>
+        <g data-part="mouth">
+          <path d="M201 338 C240 350 303 350 343 338 C330 373 301 392 272 392 C240 392 214 372 201 338 Z" fill="#3b202e" stroke="#102328" stroke-width="9"/>
+          <path d="M234 373 C252 356 293 354 311 373 C290 391 258 394 234 373 Z" fill="#ff7977"/>
+          <path d="M196 344 C196 338 200 334 207 333 M337 333 C345 334 349 338 349 344" fill="none" stroke="#102328" stroke-width="7"/>
+        </g>
+        <ellipse cx="259" cy="307" rx="4.5" ry="6" fill="#164131"/>
+        <ellipse cx="285" cy="307" rx="4.5" ry="6" fill="#164131"/>
+        <path d="M149 146 C161 134 183 130 198 135 M345 135 C364 129 382 134 396 146" fill="none" stroke="#102328" stroke-width="10"/>
+        <path d="M100 259 L83 226 L81 204 C83 193 101 193 119 192 M444 259 L461 226 L463 204 C461 193 443 193 425 192" fill="#102328" stroke="#102328" stroke-width="10"/>
+        <ellipse cx="175" cy="237" rx="80" ry="78" fill="#54c469"/>
+        <ellipse cx="369" cy="237" rx="80" ry="78" fill="#54c469"/>
+        <g data-part="left">
+          <ellipse cx="175" cy="237" rx="72" ry="71" fill="#fffdf1"/>
+          <g data-part="pupil-left">
+            <ellipse cx="181" cy="241" rx="37" ry="43" fill="#102328"/>
+            <path d="M153 253 C167 268 195 268 210 253 C200 286 162 286 153 253 Z" fill="#246660"/>
+            <ellipse cx="170" cy="224" rx="12" ry="13" fill="#ffffff"/>
+            <ellipse cx="196" cy="248" rx="6" ry="6" fill="#ffffff"/>
+          </g>
+        </g>
+        <g data-part="wink-left" opacity="0">
+          <path d="M140 245 C158 216 192 216 210 245" stroke="#102328" stroke-width="13" fill="none"/>
+        </g>
+        <g data-part="right">
+          <ellipse cx="369" cy="237" rx="72" ry="71" fill="#fffdf1"/>
+          <g data-part="pupil-right">
+            <ellipse cx="363" cy="241" rx="37" ry="43" fill="#102328"/>
+            <path d="M335 253 C349 268 377 268 392 253 C382 286 344 286 335 253 Z" fill="#246660"/>
+            <ellipse cx="352" cy="224" rx="12" ry="13" fill="#ffffff"/>
+            <ellipse cx="378" cy="248" rx="6" ry="6" fill="#ffffff"/>
+          </g>
+        </g>
+        <g data-part="wink-right" opacity="0">
+          <path d="M334 245 C352 216 386 216 404 245" stroke="#102328" stroke-width="13" fill="none"/>
+        </g>
+        <g data-part="glasses">
+          <path d="M254 229 C263 216 281 216 290 229" fill="none" stroke="#102328" stroke-width="17"/>
+          <ellipse cx="175" cy="237" rx="79" ry="77" fill="none" stroke="#102328" stroke-width="16"/>
+          <ellipse cx="369" cy="237" rx="79" ry="77" fill="none" stroke="#102328" stroke-width="16"/>
+          <path d="M112 193 C125 175 145 165 166 163 M306 193 C319 175 339 165 360 163" stroke="#476069" stroke-width="5" fill="none"/>
+          <path d="M132 174 L142 169 M326 174 L336 169" stroke="#b7dcdc" stroke-width="5" fill="none"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
+            </button>
+          </kv-mascot>
         </div>
-
-        <!-- Bottom Corner Crosshairs -->
-        <span class="grid-cross cross--bl" aria-hidden="true">+</span>
-        <span class="grid-cross cross--br" aria-hidden="true">+</span>
+        <div class="ab-chameleon__text">
+          <span class="pill">{{ $t('Why a chameleon?') }}</span>
+          <h2 id="bunglon-h">{{ $t("Hi, I'm Kaikai. Chameleons are great at adapting") }}</h2>
+          <p class="ab-why">{{ $t('A chameleon changes its color to match where it is. Kairav works the same way: every project has different users, budgets, and needs, so the team, the way of working, and the technology adapt to you, not the other way round.') }}</p>
+          <p class="ab-why">{{ $t('A chameleon can also look two ways at once and hold on tight with its tail. That is what we keep: paying attention to your business needs and the technical side together, then keeping hold of the project after launch.') }}</p>
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ═══════════════════════════════════════════════════════════════════════ -->
-    <!-- 6. STUDIO DOSSIER FAQ ACCORDION (Light Canvas)                          -->
-    <!-- ═══════════════════════════════════════════════════════════════════════ -->
-    <FaqAccordionSection
-      tag="Studio FAQ"
-      eyebrow="04 · CLARITY & PROTOCOL"
-      title="Frequently Asked Questions About The Studio"
-      description="Everything you need to know about our philosophy, intellectual property terms, and working together."
-      cta-text="Book a Call"
-      cta-href="/contact"
-      :items="aboutFaqs"
-    />
-  </main>
+  <section class="section" id="mulai" aria-labelledby="mulai-h">
+    <div class="wrap">
+      <div class="feat-head">
+        <span class="pill">{{ $t('Starting point') }}</span>
+        <h2 id="mulai-h">{{ $t('Start from where you are now') }}</h2>
+        <p class="pj-lead">{{ $t("You don't have to start from scratch. Tell us where your project stands, and the flow adapts.") }}</p>
+      </div>
+      <ul class="ab-starts" role="list">
+        <li class="ab-start">
+          <div class="b-art ab-art ab-art--idea" aria-hidden="true">
+            <span class="ab-idea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg></span>
+            <span class="ab-chipx" style="--d:0s">{{ $t('Who the users are') }}</span><span class="ab-chipx" style="--d:.6s">{{ $t('Main features') }}</span><span class="ab-chipx" style="--d:1.2s">{{ $t('Cost estimate') }}</span>
+          </div>
+          <h3>{{ $t('Just an idea') }}</h3>
+          <p>{{ $t('We help you work out who the users are, the most important features, and the rough cost before anything is built.') }}</p>
+        </li>
+        <li class="ab-start">
+          <div class="b-art ab-art ab-art--sys" aria-hidden="true">
+            <div class="ab-app"><span class="ab-app__bar"><i></i><i></i><i></i></span><span class="ab-app__row"></span><span class="ab-app__row" style="--w:70%"></span><span class="ab-app__new">+ {{ $t('New feature') }}</span></div>
+          </div>
+          <h3>{{ $t('Already have a system') }}</h3>
+          <p>{{ $t('We first learn how your current system works, then add features or connect it to other services you use.') }}</p>
+        </li>
+        <li class="ab-start">
+          <div class="b-art sv-hand ab-art" aria-hidden="true">
+            <span class="sv-check" style="--d:0s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>{{ $t('Fixes') }}</span>
+            <span class="sv-check" style="--d:.5s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>{{ $t('Updates') }}</span>
+            <span class="sv-check" style="--d:1s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>{{ $t('Extra features') }}</span>
+          </div>
+          <h3>{{ $t('Need fixes or maintenance') }}</h3>
+          <p>{{ $t('We can look after a running system on a regular schedule, or you can call us when something needs fixing.') }}</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
 </template>
-
-<style scoped>
-.about-page-main {
-  position: relative;
-  width: 100%;
-  overflow-x: hidden;
-}
-
-/* ── 1. Hero Section ──────────────────────────────────────────────────────── */
-.about-hero-section {
-  position: relative;
-  background-color: #07080b;
-  color: #f8f5ec;
-  padding: clamp(5.5rem, 8vw, 7.5rem) 1rem 0 1rem;
-  overflow: hidden;
-}
-
-@media (min-width: 640px) {
-  .about-hero-section {
-    padding: clamp(6rem, 8vw, 8rem) 1.5rem 0 1.5rem;
-  }
-}
-
-.hero-watermark {
-  position: absolute;
-  top: 50%;
-  right: -10%;
-  transform: translateY(-50%);
-  width: 60vw;
-  max-width: 800px;
-  height: 60vw;
-  max-height: 800px;
-  opacity: 0.035;
-  pointer-events: none;
-  z-index: 0;
-  color: #ffffff;
-}
-
-.rotor-svg {
-  width: 100%;
-  height: 100%;
-  animation: slowSpin 140s linear infinite;
-}
-
-@keyframes slowSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.about-container {
-  position: relative;
-  max-width: 1400px;
-  margin: 0 auto;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(7, 8, 11, 0.95);
-  z-index: 1;
-}
-
-.container-light {
-  border-color: rgba(7, 20, 21, 0.1);
-  background: #f8f5ec;
-}
-
-/* Crosshairs */
-.grid-cross {
-  position: absolute;
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 1.15rem;
-  line-height: 1;
-  color: rgba(255, 255, 255, 0.35);
-  pointer-events: none;
-  user-select: none;
-  z-index: 10;
-}
-
-.cross-dark {
-  color: rgba(7, 20, 21, 0.35);
-}
-
-.cross--tl { top: -9px; left: -6px; }
-.cross--tr { top: -9px; right: -6px; }
-.cross--bl { bottom: -9px; left: -6px; }
-.cross--br { bottom: -9px; right: -6px; }
-
-/* Blueprint Meta Bar */
-.blueprint-meta-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.65rem 1.25rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.02);
-}
-
-.blueprint-mono {
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  color: rgba(248, 245, 236, 0.55);
-}
-
-/* Band Architecture */
-.band-row {
-  display: grid;
-  grid-template-columns: 1fr;
-}
-
-@media (min-width: 900px) {
-  .band-row {
-    grid-template-columns: 20% 80%;
-  }
-}
-
-.band-rail {
-  padding: 2.5rem 1.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
-}
-
-@media (min-width: 900px) {
-  .band-rail {
-    padding: 3rem 1.75rem;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
-    border-bottom: none;
-  }
-}
-
-.rail-light {
-  border-color: rgba(7, 20, 21, 0.1);
-  background: rgba(7, 20, 21, 0.015);
-}
-
-.rail-tag {
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #b6ff5c;
-  text-transform: uppercase;
-}
-
-.rail-tag--dark {
-  color: #4f7d18;
-}
-
-.rail-live-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 0.68rem;
-  color: #f8f5ec;
-  padding: 0.35rem 0.65rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.03);
-  width: fit-content;
-}
-
-.rail-pill {
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 0.68rem;
-  color: #071415;
-  padding: 0.35rem 0.65rem;
-  border: 1px solid rgba(7, 20, 21, 0.15);
-  border-radius: 999px;
-  background: rgba(7, 20, 21, 0.04);
-  width: fit-content;
-}
-
-.rating-badge {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: 0.75rem;
-  border-left: 2px solid #b6ff5c;
-  background: rgba(182, 255, 92, 0.03);
-}
-
-.rating-star-box {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.star-icon { color: #b6ff5c; font-size: 0.85rem; }
-.rating-val { font-family: var(--font-mono, "JetBrains Mono", monospace); font-weight: 700; font-size: 0.88rem; color: #f8f5ec; }
-.rating-sub { font-size: 0.72rem; color: #94a3b8; }
-
-.rail-spec-box, .about-meta-note {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.spec-label, .meta-label {
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 0.65rem;
-  color: #64748b;
-  letter-spacing: 0.08em;
-  font-weight: 700;
-}
-
-.spec-value, .meta-val {
-  font-family: var(--font-heading, "Space Grotesk", sans-serif);
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #f8f5ec;
-}
-
-.meta-val { color: #071415; }
-
-.spec-detail, .meta-desc {
-  font-size: 0.8rem;
-  line-height: 1.45;
-  color: #94a3b8;
-}
-
-.meta-desc { color: #556264; }
-
-.band-main {
-  display: flex;
-  flex-direction: column;
-  padding: 2.5rem 1.5rem;
-  gap: 2.5rem;
-}
-
-@media (min-width: 768px) {
-  .band-main {
-    padding: 3.5rem 3rem;
-  }
-}
-
-.main-light {
-  color: #071415;
-}
-
-.hero-header-wrap, .matrix-header-wrap, .comparison-header-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  max-width: 820px;
-}
-
-.hero-eyebrow, .matrix-eyebrow, .comparison-eyebrow {
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #b6ff5c;
-  text-transform: uppercase;
-}
-
-.matrix-eyebrow { color: #4f7d18; }
-
-.hero-title, .matrix-title, .comparison-title {
-  font-family: var(--font-heading, "Space Grotesk", sans-serif);
-  font-size: clamp(2rem, 3.8vw, 3.5rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.035em;
-  color: #f8f5ec;
-  margin: 0;
-}
-
-.matrix-title { color: #071415; }
-
-.hero-highlight { color: #b6ff5c; }
-
-.hero-desc, .matrix-desc, .comparison-desc {
-  font-size: 1.05rem;
-  line-height: 1.65;
-  color: #94a3b8;
-  margin: 0;
-}
-
-.matrix-desc { color: #4a5658; }
-
-.hero-standards-strip {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-  padding: 1.5rem 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-@media (min-width: 640px) {
-  .hero-standards-strip {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .hero-standards-strip {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.standard-chip {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.chip-val {
-  font-family: var(--font-heading, "Space Grotesk", sans-serif);
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #f8f5ec;
-}
-
-.chip-sub {
-  font-size: 0.8rem;
-  line-height: 1.4;
-  color: #94a3b8;
-}
-
-.hero-action-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  align-items: center;
-}
-
-/* Media Frame */
-.about-hero-media-frame {
-  position: relative;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 4px;
-  overflow: hidden;
-  background: #0b0f14;
-}
-
-.frame-tag {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: #b6ff5c;
-  background: rgba(7, 8, 11, 0.85);
-  backdrop-filter: blur(8px);
-  padding: 0.35rem 0.65rem;
-  border-radius: 3px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  z-index: 10;
-}
-
-.frame-cross {
-  position: absolute;
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.4);
-  z-index: 10;
-}
-
-.about-hero-img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  display: block;
-}
-
-.frame-caption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.75rem 1.25rem;
-  background: rgba(7, 8, 11, 0.9);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 0.68rem;
-  color: #94a3b8;
-}
-
-/* Philosophy Section */
-.philosophy-section, .timeline-section {
-  position: relative;
-  background-color: #f3f4ef;
-  color: #071415;
-  padding: 0 1rem;
-  overflow: hidden;
-}
-
-@media (min-width: 640px) {
-  .philosophy-section, .timeline-section {
-    padding: 0 1.5rem;
-  }
-}
-
-.values-cards-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-}
-
-@media (min-width: 900px) {
-  .values-cards-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.value-card {
-  padding: 2.25rem 1.75rem;
-  border: 1px solid rgba(7, 20, 21, 0.1);
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(8px);
-  border-radius: 4px;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.value-top-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.value-number {
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #4f7d18;
-}
-
-.value-tag-pill {
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #071415;
-  padding: 0.2rem 0.5rem;
-  background: rgba(7, 20, 21, 0.06);
-  border-radius: 3px;
-}
-
-.value-card-title {
-  font-family: var(--font-heading, "Space Grotesk", sans-serif);
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #071415;
-  margin: 0;
-}
-
-.value-card-desc {
-  font-size: 0.92rem;
-  line-height: 1.6;
-  color: #556264;
-  margin: 0;
-  flex: 1;
-}
-
-.value-points-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  border-top: 1px solid rgba(7, 20, 21, 0.08);
-  padding-top: 1rem;
-}
-
-.value-point-item {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  font-size: 0.85rem;
-  color: #071415;
-}
-
-.point-bullet { color: #4f7d18; font-weight: bold; }
-
-/* Founder Section */
-.founder-section, .comparison-section {
-  position: relative;
-  background-color: #07080b;
-  color: #f8f5ec;
-  padding: 0 1rem;
-  overflow: hidden;
-}
-
-@media (min-width: 640px) {
-  .founder-section, .comparison-section {
-    padding: 0 1.5rem;
-  }
-}
-
-.founder-dossier-card {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-  align-items: center;
-}
-
-@media (min-width: 768px) {
-  .founder-dossier-card {
-    grid-template-columns: 220px 1fr;
-    gap: 3.5rem;
-  }
-}
-
-.founder-portrait {
-  width: 100%;
-  max-width: 220px;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  border-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  object-fit: cover;
-}
-
-.founder-content-block {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.founder-role-tag {
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: #b6ff5c;
-  letter-spacing: 0.12em;
-}
-
-.founder-full-name {
-  font-family: var(--font-heading, "Space Grotesk", sans-serif);
-  font-size: 2rem;
-  font-weight: 700;
-  color: #f8f5ec;
-  margin: 0;
-}
-
-.founder-statement {
-  font-family: var(--font-heading, "Space Grotesk", sans-serif);
-  font-size: 1.15rem;
-  line-height: 1.6;
-  font-style: italic;
-  color: #f8f5ec;
-  border-left: 2px solid #b6ff5c;
-  padding-left: 1.25rem;
-  margin: 0.5rem 0;
-}
-
-.founder-bio-text {
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: #94a3b8;
-  margin: 0;
-}
-
-.founder-meta-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  align-items: center;
-  margin-top: 0.75rem;
-}
-
-.founder-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 0.8rem;
-  color: #cbd5e1;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.founder-link:hover { color: #b6ff5c; }
-
-.teams-page-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #b6ff5c;
-  text-decoration: none;
-}
-
-.teams-page-btn:hover { color: #d4ff99; }
-
-/* Timeline Section */
-.milestones-matrix {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-}
-
-@media (min-width: 640px) {
-  .milestones-matrix {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .milestones-matrix {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.milestone-card {
-  padding: 1.5rem;
-  border: 1px solid rgba(7, 20, 21, 0.1);
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(8px);
-  border-radius: 4px;
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.milestone-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.milestone-year {
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #071415;
-}
-
-.milestone-phase-badge {
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: #4f7d18;
-  padding: 0.15rem 0.45rem;
-  background: rgba(79, 125, 24, 0.08);
-  border-radius: 3px;
-}
-
-.milestone-media-frame {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  border-radius: 3px;
-  overflow: hidden;
-  border: 1px solid rgba(7, 20, 21, 0.1);
-}
-
-.milestone-media-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.milestone-era-chip {
-  position: absolute;
-  bottom: 0.5rem;
-  left: 0.5rem;
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 0.6rem;
-  font-weight: 700;
-  color: #ffffff;
-  background: rgba(7, 8, 11, 0.8);
-  padding: 0.15rem 0.4rem;
-  border-radius: 2px;
-}
-
-.milestone-title {
-  font-family: var(--font-heading, "Space Grotesk", sans-serif);
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #071415;
-  margin: 0;
-}
-
-.milestone-desc {
-  font-size: 0.85rem;
-  line-height: 1.55;
-  color: #556264;
-  margin: 0;
-  flex: 1;
-}
-
-.milestone-achievement-pill {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #4f7d18;
-  padding: 0.4rem 0.6rem;
-  background: rgba(79, 125, 24, 0.06);
-  border-radius: 3px;
-}
-
-/* Comparison Section */
-.comparison-grid {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.comparison-grid-header {
-  display: none;
-  grid-template-columns: 1.5fr 2fr 2fr;
-  padding: 1rem 1.5rem;
-  background: rgba(255, 255, 255, 0.02);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #64748b;
-  letter-spacing: 0.08em;
-}
-
-@media (min-width: 768px) {
-  .comparison-grid-header {
-    display: grid;
-  }
-}
-
-.comparison-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.75rem;
-  padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-@media (min-width: 768px) {
-  .comparison-row {
-    grid-template-columns: 1.5fr 2fr 2fr;
-    gap: 1.5rem;
-    align-items: center;
-  }
-}
-
-.comparison-row:last-child { border-bottom: none; }
-
-.dim-tag {
-  font-family: var(--font-heading, "Space Grotesk", sans-serif);
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #f8f5ec;
-}
-
-.sub-label {
-  display: block;
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
-  font-size: 0.65rem;
-  color: #64748b;
-  margin-bottom: 0.25rem;
-}
-
-@media (min-width: 768px) {
-  .sub-label { display: none; }
-}
-
-.sub-label--lime { color: #b6ff5c; }
-
-.agency-text {
-  font-size: 0.88rem;
-  line-height: 1.5;
-  color: #94a3b8;
-  margin: 0;
-}
-
-.kairav-text {
-  font-size: 0.88rem;
-  line-height: 1.5;
-  color: #f8f5ec;
-  font-weight: 600;
-  margin: 0;
-}
-</style>

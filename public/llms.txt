@@ -1,36 +1,26 @@
 # Kairav Studio
 
-> Kairav Studio is an engineering-first digital systems and software consultancy based in Yogyakarta, Indonesia (UTC+7). We design, build, and deploy production-grade websites, custom web applications, and automated workflows engineered for sub-100ms TTFB, 99.9% uptime SLA, and zero technical debt.
+> Kairav Studio is a team of developers from Sleman, Yogyakarta, Indonesia. We build websites and landing pages, system integration, AI adoption, and IoT, from the first conversation until after launch. Each project is handled by the members whose skills fit it best.
 
-## Core Capabilities & Services
+## How we work
 
-- **Fast MVP Websites**: Production-ready web systems built with Nuxt 4, Vue 3, and modern static architectures. Designed for lightning-fast loads and high conversion.
-- **Custom Web Applications**: Bespoke SaaS dashboards, customer portals, internal workflow software, and operational telemetry interfaces.
-- **Landing Page Performance**: High-performance landing pages optimized for Google Core Web Vitals (LCP < 1.2s, CLS 0, INP < 50ms) and conversion rate optimization.
-- **AI & Automated Workflow Integrations**: Custom LLM pipelines, autonomous agents, RAG databases, and API integrations that eliminate repetitive human effort.
-- **SEO & GEO Architecture**: Dual-layer search optimization targeting both traditional search engines (Google, Bing) and Generative AI engines (Perplexity, ChatGPT Search, Gemini).
-- **Technical Advisory & Code Audits**: Independent code reviews, architecture blueprints, performance profiling, and tech debt elimination.
+- Scope and cost are sent in writing before work starts.
+- Progress is shown through regular demos.
+- After launch, the client chooses who maintains the system: we maintain it, we hand it over, or we come when called.
 
-## Key Operating Principles
+## Pages
 
-- **100% Intellectual Property Transfer**: Clients retain full ownership of code repositories, deployments, databases, and digital assets. Zero vendor lock-in.
-- **Fixed-Scope & Transparent Delivery**: Sprint-based execution with continuous testing and multi-stage verification before production handover.
-- **Pragmatic Technology Selection**: We choose stacks based on engineering merits and long-term maintainability, not temporary framework hype.
+- [Home](https://kairav.studio/): what we build and who builds it.
+- [About](https://kairav.studio/about): how a project runs, step by step, and why our mascot is a chameleon.
+- [Members](https://kairav.studio/teams): the people at Kairav Studio and their professions.
+- [Projects](https://kairav.studio/works): work we have finished, such as GENIUS UNU Jogja 2026.
+- [Contact](https://kairav.studio/contact): email, WhatsApp, and a short guide to describing a project.
 
-## Primary Documentation Links
+English versions live under /en (for example https://kairav.studio/en/about).
 
-- [Flagship Services](https://kairavstudio.com/services): In-depth review of our engineering capabilities.
-- [Selected Work & Case Studies](https://kairavstudio.com/works): Verified production systems and telemetry metrics.
-- [Engineering Toolkit](https://kairavstudio.com/tools): Detailed technical specifications and implementation protocols.
-- [Engineering Insights](https://kairavstudio.com/insights): Technical articles on performance, architecture, and web systems.
-- [Operating Principles & About](https://kairavstudio.com/about): Studio manifesto, founder background, and evolution stages.
-- [Engineering Teams](https://kairavstudio.com/teams): Core roster, specialist pods (POD-01 to POD-04), and culture axioms.
-- [Security & SLA](https://kairavstudio.com/security-sla): 99.9% availability commitments, zero-trust static architecture, and incident response severity tiers.
-- [Contact & Project Intake](https://kairavstudio.com/contact): Fast inquiry protocol, pre-filled WhatsApp sync, and 24-hour response turnaround.
+## Contact
 
-## Contact Information
-
-- **Studio Headquarters**: Yogyakarta, Special Region of Yogyakarta, Indonesia
-- **Direct Email**: hello@kairav.studio / info@kairavstudio.com
-- **Instant Messaging**: +62 822 4190 7338 (WhatsApp Business)
-- **GitHub**: https://github.com/kairavstudio
+- Email: kairavstud@gmail.com
+- WhatsApp: +62 877-6129-6676
+- GitHub: https://github.com/KAIRAV-STUDIO
+- Based in: Sleman, Daerah Istimewa Yogyakarta, Indonesia

@@ -3,43 +3,43 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
 
-  components: [
-    {
-      path: '~/components',
-      pathPrefix: false,
-    }
-  ],
+  components: [{ path: '~/components', pathPrefix: false }],
 
-  css: [
-    '@fontsource/inter/400.css',
-    '@fontsource/inter/600.css',
-    '@fontsource/inter/700.css',
-    '@fontsource/jetbrains-mono/500.css',
-    '@fontsource/space-grotesk/600.css',
-    '@fontsource/syncopate/400.css',
-    '@fontsource/syncopate/700.css',
-    '~/assets/css/global.css'
-  ],
+  // The design kit (public/kit) is the prototype's own CSS, linked in app.vue in the prototype's order.
+  css: ['@fontsource-variable/red-hat-display', '@fontsource-variable/red-hat-text'],
 
-  modules: [
-    '@nuxt/ui',
-    '@nuxt/content',
-    '@nuxtjs/i18n'
-  ],
+  // <kv-mascot> is the Kaikai custom element from public/kit/mascot/mascot.js
+  vue: { compilerOptions: { isCustomElement: tag => tag.startsWith('kv-') } },
+
+  modules: ['@nuxtjs/i18n'],
+
+  routeRules: {
+    // K17: case studies moved to /works/[slug]
+    '/case-studies/**': { redirect: { to: '/works/**', statusCode: 301 } },
+    '/en/case-studies/**': { redirect: { to: '/en/works/**', statusCode: 301 } }
+  },
 
   nitro: {
     prerender: {
-      routes: ['/sitemap.xml', '/robots.txt', '/llms.txt']
+      crawlLinks: true,
+      routes: ['/', '/en', '/sitemap.xml', '/robots.txt', '/llms.txt']
     }
   },
 
   i18n: {
+    // Keys are the English sentences themselves (K31): English needs no file, Indonesian maps them.
     locales: [
-      { code: 'id', name: 'Bahasa Indonesia', file: 'id.json' },
-      { code: 'en', name: 'English', file: 'en.json' }
+      {
+        code: 'id',
+        language: 'id-ID',
+        name: 'Bahasa Indonesia',
+        files: ['id/common.json', 'id/home.json', 'id/about.json', 'id/teams.json', 'id/works.json', 'id/contact.json', 'id/legal.json']
+      },
+      { code: 'en', language: 'en-US', name: 'English', file: 'en.json' } // empty: the keys are the English text
     ],
     defaultLocale: 'id',
     strategy: 'prefix_except_default',
-    langDir: 'lang'
+    langDir: 'lang',
+    detectBrowserLanguage: false
   }
 })

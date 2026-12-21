@@ -1,0 +1,176 @@
+// Kairav Studio members: GitHub public data only (kairavstudio.md K4, K10), display names per K23; web = the profile's own web field.
+// role/bio: from the GitHub bio or the member's own site (rahmativaldy, HudaMuliya, fantzyyy = Irfan Al Barqi: given by the team,
+// read 21 Dec 2026), in plain words. They are i18n keys: English here, Indonesian in i18n/lang/id/teams.json.
+// WhatsApp numbers and campus affiliation are left out on purpose (K21, §2). A member without a role shows as "Developer" (K29).
+export type Social = { type: 'email' | 'instagram' | 'linkedin' | 'x', url: string }
+export type Member = { handle: string, id: number, name: string, role: string | null, bio: string | null, loc: string | null, web: string | null, social: Social[] }
+
+export const members: Member[] = [
+  {
+    "handle": "adianvel",
+    "id": 146847315,
+    "name": "Adiansyah",
+    "role": "Freelance Developer",
+    "bio": "Curious about how everything works, and currently freelancing.",
+    "loc": "Yogyakarta",
+    "web": "https://adianvel.me",
+    "social": [
+      {
+        "type": "x",
+        "url": "https://x.com/adiantsx"
+      },
+      {
+        "type": "linkedin",
+        "url": "https://www.linkedin.com/in/adiansyah/"
+      }
+    ]
+  },
+  {
+    "handle": "fantzyyy",
+    "id": 187471623,
+    "name": "Miftahul Irfan Al Barqi",
+    "role": "Project Manager",
+    "bio": "Bridges digital product strategy and the technical work, so the plan and the result stay aligned.",
+    "loc": "Yogyakarta",
+    "web": "https://irfanalbarqi.vercel.app",
+    "social": [
+      {
+        "type": "linkedin",
+        "url": "https://linkedin.com/in/irfanalbarqi"
+      }
+    ]
+  },
+  {
+    "handle": "HudaMuliya",
+    "id": 194223181,
+    "name": "Huda Muliya",
+    "role": "Frontend Developer & UI/UX",
+    "bio": "Focused on building clean, functional websites, from the interface design to the pages people use.",
+    "loc": "Yogyakarta",
+    "web": "https://hudamuliya.my.id",
+    "social": [
+      {
+        "type": "email",
+        "url": "mailto:hudamuliya@gmail.com"
+      },
+      {
+        "type": "instagram",
+        "url": "https://www.instagram.com/huda0xa___"
+      },
+      {
+        "type": "linkedin",
+        "url": "https://www.linkedin.com/in/hudamuliya/"
+      }
+    ]
+  },
+  {
+    "handle": "ilhamkrnwan",
+    "id": 108761467,
+    "name": "K A I R A V",
+    "role": "Fullstack Web & Mobile Developer",
+    "bio": "Builds modern web and mobile apps that are ready to grow, while going deeper into AI.",
+    "loc": "Blora – Yogyakarta",
+    "web": "https://ilhamkrnwan.my.id",
+    "social": [
+      {
+        "type": "instagram",
+        "url": "https://www.instagram.com/ilhamkrnwan__/"
+      },
+      {
+        "type": "linkedin",
+        "url": "https://www.linkedin.com/in/ilham-kurniawan-9667891b7/"
+      }
+    ]
+  },
+  {
+    "handle": "ilhamust",
+    "id": 106384179,
+    "name": "Ilham Mustaqim",
+    "role": null,
+    "bio": null,
+    "loc": "Yogyakarta",
+    "web": "https://ilhammustaqim.my.id",
+    "social": [
+      {
+        "type": "instagram",
+        "url": "https://www.instagram.com/_ilhammustaqim"
+      },
+      {
+        "type": "linkedin",
+        "url": "https://www.linkedin.com/in/ilham-must"
+      }
+    ]
+  },
+  {
+    "handle": "JurisDataNerd",
+    "id": 158026102,
+    "name": "PsychoNerd",
+    "role": "Web & Fullstack Developer",
+    "bio": "Builds websites from the interface to the system behind it, and takes freelance projects.",
+    "loc": "Indonesia",
+    "web": "https://fauzanarisanto.my.id",
+    "social": [
+      {
+        "type": "linkedin",
+        "url": "https://www.linkedin.com/in/fauzanarisanto/"
+      },
+      {
+        "type": "instagram",
+        "url": "https://www.instagram.com/fauzanarisanto/"
+      }
+    ]
+  },
+  {
+    "handle": "rahmativaldy",
+    "id": 187558732,
+    "name": "Rahmat Ivaldy",
+    "role": "Frontend, Mobile Developer & UI/UX Designer",
+    "bio": "Designs the interface and builds the product too, for websites and phone apps.",
+    "loc": "Indonesia",
+    "web": "https://rahmativaldy.vercel.app",
+    "social": []
+  },
+  {
+    "handle": "Reyyy-05",
+    "id": 195167960,
+    "name": "Reyhan Albar Fahryan",
+    "role": null,
+    "bio": "Ready to try anything interesting.",
+    "loc": "Yogyakarta",
+    "web": null,
+    "social": [
+      {
+        "type": "instagram",
+        "url": "https://www.instagram.com/reyhanalbar_05/"
+      }
+    ]
+  },
+  {
+    "handle": "ulililzam",
+    "id": 145528079,
+    "name": "Ah Irfan Ulil Ilzam",
+    "role": "Mobile Developer",
+    "bio": "Makes apps for phones.",
+    "loc": "Yogyakarta",
+    "web": null,
+    "social": []
+  },
+  {
+    "handle": "zer005",
+    "id": 183762217,
+    "name": "Ahmad Nor Hidayah Aditya Pavilion",
+    "role": "Fullstack Developer & IoT",
+    "bio": "Builds apps from the interface to the system behind it, and IoT devices too.",
+    "loc": null,
+    "web": null,
+    "social": [
+      {
+        "type": "linkedin",
+        "url": "https://www.linkedin.com/in/ahmad-nor-hidayah-aditya-pavilion"
+      }
+    ]
+  }
+]
+
+export const avatar = (m: Member, size = 160) => `https://avatars.githubusercontent.com/u/${m.id}?v=4&s=${size}`
+export const findMember = (handle: string) => members.find(m => m.handle.toLowerCase() === handle.toLowerCase())

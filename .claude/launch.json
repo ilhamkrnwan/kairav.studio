@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dev",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3000
+    },
+    {
+      "name": "contoh",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5730", "--bind", "127.0.0.1", "--directory", "design/contoh"],
+      "port": 5730
+    }
+  ]
+}

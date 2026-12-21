@@ -1,172 +1,56 @@
-<p align="center">
-  <strong>KAIRAV STUDIO</strong>
-</p>
+# Kairav Studio
 
-<p align="center">
-  <em>Battle-Tested Technology Solutions</em>
-</p>
+Website Kairav Studio, tim developer dari Sleman, Yogyakarta, yang mengerjakan website, integrasi sistem, adopsi AI, dan IoT.
 
-<p align="center">
-  <a href="https://kairav.studio">Website</a> ·
-  <a href="https://instagram.com/kairavstudio">Instagram</a> ·
-  <a href="https://threads.net/@kairavstudio">Threads</a> ·
-  <a href="https://github.com/kairavstudio">GitHub</a> ·
-  <a href="mailto:info@kairavstudio.com">Email</a>
-</p>
+Keputusan isi dan desain ada di [kairavstudio.md](kairavstudio.md), istilah baku di [GLOSSARY.md](GLOSSARY.md).
 
----
+## Struktur
 
-## Tentang Kairav Studio
+| Folder | Isi |
+| :-- | :-- |
+| `app/pages` | Halaman: `/`, `/about`, `/teams`, `/teams/[handle]`, `/works`, `/works/[slug]`, `/contact`, `/privacy-policy`, `/terms` |
+| `app/components` | `SiteNav`, `SiteFooter`, `KaikaiArt` (maskot) |
+| `app/data` | `members.ts` (data publik GitHub anggota) dan `projects.ts`. Semua halaman membaca dari sini |
+| `public/kit` | CSS dan JS desain dari prototipe `design/contoh`, disalin apa adanya. Dijalankan oleh `app/plugins/kit.client.ts` |
+| `i18n/lang/id` | Terjemahan Indonesia. Key-nya kalimat bahasa Inggris, jadi bahasa Inggris tidak butuh file |
+| `shared/utils/site.ts` | Email, WhatsApp, GitHub, dan domain studio |
+| `design/contoh` | Prototipe HTML yang sudah disetujui, acuan sampai port selesai |
 
-**Kairav Studio** adalah studio konsultan teknologi yang berfokus pada pembangunan solusi digital yang **teruji, terukur, dan siap produksi**.
+Bahasa Indonesia ada di `/`, bahasa Inggris di `/en`. Teks ditulis `$t('English sentence')` dan padanan Indonesianya di `i18n/lang/id/*.json`.
 
-Berawal dari keprihatinan terhadap banyaknya sistem yang dibangun secara asal-asalan tanpa standar kualitas yang jelas, Kairav Studio hadir dengan pendekatan berbeda: setiap produk yang kami kerjakan melewati proses validasi berlapis sebelum benar-benar digunakan oleh klien. Kami percaya bahwa teknologi yang baik bukan sekadar *"bisa jalan"*, melainkan **terbukti andal dalam jangka panjang**.
+Tautan antarhalaman memakai `<a>` biasa (muat ulang penuh), karena script kit berjalan sekali per halaman.
 
-### Prinsip Kami
+## Development
 
-- **Transparansi** — Klien dilibatkan di setiap tahapan, mulai dari perencanaan kebutuhan, proses pengembangan, pengujian, hingga peluncuran.
-- **Sistem Teruji** — Setiap baris kode melewati code review, unit testing, integration testing, dan user acceptance testing sebelum dirilis ke produksi.
-- **Pipeline CI/CD** — Otomatisasi rilis untuk meminimalkan risiko error dan memastikan setiap pembaruan berjalan mulus tanpa mengganggu operasional klien.
-- **Mitra Jangka Panjang** — Bukan sekadar vendor yang datang lalu pergi. Kami tumbuh bersama bisnis yang kami bantu.
-
----
-
-## Layanan
-
-### 🌐 Web Development
-Pengembangan website dan web application modern dengan arsitektur yang scalable, performa tinggi, dan SEO-friendly.
-
-### 📱 Mobile Development
-Aplikasi mobile cross-platform maupun native untuk iOS dan Android, dari konsep hingga rilis ke app store.
-
-### 🧠 AI Solutions
-Chatbot cerdas, analisis data prediktif, dan integrasi Large Language Model (LLM) untuk mengotomatisasi proses bisnis.
-
-### 📡 IoT Solutions
-Integrasi sensor, perangkat pintar, dan dashboard monitoring real-time untuk kebutuhan industri maupun smart home.
-
-### 💡 Technology Consulting
-Konsultasi strategi teknologi untuk bisnis — mulai dari pemilihan tech stack, arsitektur sistem, hingga roadmap pengembangan produk.
-
----
-
-## Tech Stack (Website)
-
-Project website ini dibangun menggunakan:
-
-| Layer | Technology | Keterangan |
-| :--- | :--- | :--- |
-| Framework | [Nuxt 4](https://nuxt.com) | Vue 3 meta-framework dengan SSR/SSG |
-| UI Library | [Nuxt UI](https://ui.nuxt.com) | Component library berbasis Tailwind CSS v4 |
-| Content | [Nuxt Content](https://content.nuxt.com) | File-based CMS (Markdown/MDC) |
-| i18n | [@nuxtjs/i18n](https://i18n.nuxtjs.org) | Internationalization (ID & EN) |
-| Runtime | [Bun](https://bun.sh) | JavaScript runtime & package manager |
-
----
-
-## Struktur Proyek
-
-```
-kairav_studio_project/
-├── app/
-│   ├── app.vue                  # Root component
-│   ├── components/              # Reusable Vue components
-│   ├── composables/             # Shared composable functions
-│   ├── layouts/                 # Layout templates
-│   └── pages/                   # File-based routing
-│       └── index.vue
-├── content/                     # Nuxt Content (Markdown/MDC)
-│   ├── blog/
-│   │   ├── id/                  # Artikel blog Bahasa Indonesia
-│   │   └── en/                  # Blog articles in English
-│   ├── projects/
-│   │   ├── id/                  # Portofolio Bahasa Indonesia
-│   │   └── en/                  # Portfolio in English
-│   └── services/
-│       ├── id/                  # Layanan Bahasa Indonesia
-│       └── en/                  # Services in English
-├── i18n/
-│   └── lang/                    # UI string translations
-│       ├── id.json              # Bahasa Indonesia (default)
-│       └── en.json              # English
-├── public/                      # Static assets
-├── nuxt.config.ts               # Nuxt configuration
-├── package.json
-└── bun.lock
-```
-
-### Pola Konten Multibahasa
-
-Project ini menggunakan pola **Resource-First** untuk konten:
-
-```
-content/<resource>/<locale>/
-```
-
-- **UI Strings** (label tombol, menu, placeholder) → `i18n/lang/*.json`
-- **Editorial Content** (artikel, halaman layanan) → `content/<resource>/<locale>/*.md`
-
----
-
-## Memulai Development
-
-### Prasyarat
-
-- [Bun](https://bun.sh) v1.0+
-- [Node.js](https://nodejs.org) v18+ (diperlukan oleh beberapa dependency Nuxt)
-
-### Instalasi
+Butuh [Bun](https://bun.sh).
 
 ```bash
-# Clone repository
-git clone https://github.com/kairavstudio/kairav-studio-web.git
-cd kairav-studio-web
-
-# Install dependencies
 bun install
-```
-
-### Development Server
-
-```bash
-bun run dev
-```
-
-Buka [http://localhost:3000](http://localhost:3000) di browser.
-
-### Build Produksi
-
-```bash
-# Build
-bun run build
-
-# Preview build hasil produksi
+bun run dev        # http://localhost:3000
+bun run generate   # situs statis di .output/public
 bun run preview
 ```
 
-### Static Generation (SSG)
+## Gambar saat tautan dibagikan
+
+Nuxt mengambil gambar Open Graph dan X dari `public/og` sesuai rute dan bahasa di `app/data/og.json`. Build biasa menggunakan JPEG yang sudah tersimpan.
+
+Jalankan ulang generator setelah mengubah anggota, project, terjemahan, domain, atau desain di `scripts/og.html`. Generator memakai Node.js 22.18+ dan Chromium untuk merender kartu 1200 × 630. Akses GitHub diperlukan untuk memuat avatar anggota.
 
 ```bash
+bunx playwright install chromium
+bun run og
 bun run generate
 ```
 
----
+Sertakan gambar, berkas JSON, dan metadata prototipe yang diperbarui dalam perubahan yang sama. Prototipe `anggota-detail.html?u=…` memakai sampul umum karena semua profil memakai satu HTML. Setiap halaman `/teams/[handle]` di Nuxt punya sampul sendiri.
 
-## Kontak & Sosial Media
+## Kontak
 
-| Platform | Link |
-| :--- | :--- |
-| 🌐 Website | [kairav.studio](https://kairav.studio) |
-| 📧 Email | [info@kairavstudio.com](mailto:info@kairavstudio.com) |
-| 📸 Instagram | [@kairavstudio](https://instagram.com/kairavstudio) |
-| 🧵 Threads | [@kairavstudio](https://threads.net/@kairavstudio) |
-| 🐙 GitHub | [@kairavstudio](https://github.com/kairavstudio) |
-| 💬 WhatsApp | [Chat dengan kami](https://wa.me/62XXXXXXXXXXX) |
-
----
+- Email: [kairavstud@gmail.com](mailto:kairavstud@gmail.com)
+- WhatsApp: [+62 877-6129-6676](https://api.whatsapp.com/send/?phone=6287761296676&text=Halo+Kairav+Studio%2C+saya+ingin+konsultasi+proyek.)
+- GitHub: [KAIRAV-STUDIO](https://github.com/KAIRAV-STUDIO)
 
 ## Lisensi
 
-Hak cipta © 2024–2026 **Kairav Studio**. Seluruh hak cipta dilindungi.
-
-Source code website ini bersifat proprietary dan tidak untuk didistribusikan ulang tanpa izin tertulis.
+Hak cipta © 2026 Kairav Studio. Source code website ini tidak untuk didistribusikan ulang tanpa izin tertulis.

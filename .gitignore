@@ -22,3 +22,11 @@ logs
 .env
 .env.*
 !.env.example
+
+# Design prototype: browser profiles and screenshots from the review tools
+design/contoh/.taste-skill/
+design/contoh/shots/
+
+# Tool caches and local settings
+.impeccable/hook.cache.json
+.claude/settings.local.json

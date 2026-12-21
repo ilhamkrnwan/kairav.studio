@@ -298,12 +298,7 @@ html[data-theme="dark"] {
   :is(.menu-col, .footer ul, .footer__nav) a:hover { color: var(--p-accent-text); }
   /* section seams: a surface band fades in from the page colour and back out, so no section starts on a hard line */
   main > section:is(#layanan, #faq) { background: linear-gradient(to bottom, var(--p-bg), var(--p-surface) 200px, var(--p-surface) calc(100% - 200px), var(--p-bg)) !important; }
-  /* and each block rises into place as it scrolls in (scroll-driven, no JS; browsers without it show everything at once) */
-  @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
-    :is(.feat-head, .bento > *, .pj-grid > .pj, .kfaq__head, .kfaq__item, #anggota .wrap > *) {
-      animation: seam-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
-  } }
-  @keyframes seam-rise { from { opacity: 0; transform: translateY(32px); } }
+  /* blocks rise in on scroll: app/assets/css/motion.css */
   .theme-toggle { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent); background: transparent; color: var(--p-ink); cursor: pointer; }
   .theme-toggle .i-sun { display: none; }
   html[data-theme="dark"] .theme-toggle .i-sun { display: block; } html[data-theme="dark"] .theme-toggle .i-moon { display: none; }
@@ -451,9 +446,6 @@ main > section#setelah-rilis { height: auto; }
 .rl__item:hover .rl__ic { background: var(--p-accent); color: var(--p-accent-ink); }
 @media (max-width: 1023px) { .rl { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 639px) { .rl { grid-template-columns: 1fr; border-radius: 22px; } .rl__item { padding: var(--s-5); } }
-@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
-  .rl { animation: seam-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-} }
 
 /* ============ footer: the lime band becomes an inset panel with the page's radius and grid, the copyright a quiet strip under it */
 .kv-band { width: min(100% - 2 * var(--gut), calc(var(--container) + 96px)); margin: var(--s-9) auto 0; border-radius: 32px;

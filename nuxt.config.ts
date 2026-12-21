@@ -6,7 +6,7 @@ export default defineNuxtConfig({
   components: [{ path: '~/components', pathPrefix: false }],
 
   // The design kit (public/kit) is the prototype's own CSS, linked in app.vue in the prototype's order.
-  css: ['@fontsource-variable/red-hat-display', '@fontsource-variable/red-hat-text'],
+  css: ['@fontsource-variable/red-hat-display', '@fontsource-variable/red-hat-text', '~/assets/css/motion.css'],
 
   // <kv-mascot> is the Kaikai custom element from public/kit/mascot/mascot.js
   vue: { compilerOptions: { isCustomElement: tag => tag.startsWith('kv-') } },

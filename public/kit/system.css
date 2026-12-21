@@ -770,8 +770,8 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
   /* with the phone action bar the bar's button is the action's copy at the foot: the nav's goes into the sheet, so
      the first screen shows it once, the hero's (the bar waits until that has scrolled away; without script, twice
      at most, the hero's and the bar's; copy.md rule 5, action-repeat) */
-  :root:has(> nav.actionbar) .nav:not(.is-open) .nav__actions { display: none; }
-  :root:has(> nav.actionbar) .nav:not(.is-open) .nav__toggle { margin-left: auto; }
+  :root:has(nav.actionbar) .nav:not(.is-open) .nav__actions { display: none; }
+  :root:has(nav.actionbar) .nav:not(.is-open) .nav__toggle { margin-left: auto; }
 }
 /* no script: the sheet cannot open, so the words stay in the bar (it scrolls sideways) and the dead menu button goes */
 @media (scripting: none) and (max-width: 1023px) {
@@ -1267,7 +1267,7 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
    padding, covering nothing. */
 .actionbar { display: none; }
 @media (max-width: 639px) {
-  :root:has(> nav.actionbar) { --bar: calc(64px + env(safe-area-inset-bottom)); }
+  :root:has(nav.actionbar) { --bar: calc(64px + env(safe-area-inset-bottom)); }
   .actionbar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
     gap: var(--s-3); align-items: center; height: calc(64px + env(safe-area-inset-bottom));
@@ -1277,13 +1277,13 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
   .actionbar .btn { width: 100%; height: 48px; }
   /* hidden: below the screen's edge and out of the focus order (visibility; system.js adds inert) */
   .actionbar[data-bar="hidden"] { transform: translateY(100%); visibility: hidden; transition: transform 240ms var(--ease), visibility 0s 240ms; }
-  :root:has(> nav.actionbar:is([data-bar="shown"], [data-bar="hidden"])) main > :is(.hero, .section--hero) { --bar: 0px; }
+  :root:has(nav.actionbar:is([data-bar="shown"], [data-bar="hidden"])) main > :is(.hero, .section--hero) { --bar: 0px; }
 }
 /* with script on, hidden from the first frame until system.js has read the screen, so it never shows over the hero
    (data-bar="always": system.js could not wire it, so it stays, as without script, and the hero pads for it) */
 @media (max-width: 639px) and (scripting: enabled) {
   .actionbar:not([data-bar="shown"], [data-bar="always"]) { transform: translateY(100%); visibility: hidden; }
-  :root:not(:has(> nav.actionbar[data-bar="always"])) main > :is(.hero, .section--hero) { --bar: 0px; }
+  :root:not(:has(nav.actionbar[data-bar="always"])) main > :is(.hero, .section--hero) { --bar: 0px; }
 }
 @media (max-width: 639px) and (prefers-reduced-motion: reduce) {
   .actionbar, .actionbar[data-bar="hidden"] { transition: none; }

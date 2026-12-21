@@ -10,7 +10,7 @@ const other = computed(() => locales.value.find(l => l.code !== locale.value)!)
   <div class="wrap">
     <div class="kv-cta">
       <div class="kv-hub" aria-hidden="true">
-        <svg viewBox="0 0 320 150" class="kv-hub__lines">
+        <svg viewBox="0 0 320 150" preserveAspectRatio="none" class="kv-hub__lines">
           <path d="M160 0V54"/><path d="M160 54H64V96"/><path d="M160 54H256V96"/><path d="M160 54V80"/>
           <path class="kv-flow" pathLength="100" d="M160 0V54H64V96" style="--i:0"/><path class="kv-flow" pathLength="100" d="M160 0V54H256V96" style="--i:1"/>
         </svg>

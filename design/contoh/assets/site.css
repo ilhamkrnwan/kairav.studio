@@ -656,7 +656,7 @@ main > section#layanan .sv-check svg { width: 24px; height: 24px; padding: 5px; 
   box-shadow: 0 .14em .32em -.06em rgba(11, 12, 15, .45), 0 0 0 .04em #fbfbf3; transition: rotate .5s cubic-bezier(.34, 1.56, .64, 1), scale .5s cubic-bezier(.34, 1.56, .64, 1); }
 .kv-band__title:hover .kv-band__logo { rotate: 8deg; scale: 1.08; }
 .kv-band .kv-social { display: flex; flex-direction: row; flex-wrap: wrap; width: auto; max-width: none; justify-self: stretch; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.kv-social a { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #0b0c0f; color: #c4dc3a; text-decoration: none; transition: background-color .2s var(--ease); }
+.kv-social a { display: grid; place-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: #0b0c0f; color: #c4dc3a; text-decoration: none; transition: background-color .2s var(--ease); }
 .kv-social a svg { width: 22px; height: 22px; }
 .kv-social a:hover { background: #24272c; }
 .kv-social a:focus-visible { outline: 2px solid #0b0c0f; outline-offset: 3px; }

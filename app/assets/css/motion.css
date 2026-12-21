@@ -22,10 +22,10 @@
   @keyframes kv-page-out { to { opacity: 0; transform: translateY(-12px); } }
   @keyframes kv-page-in { from { opacity: 0; } }
 
-  /* The first section of a page without a kit hero waits, like the kit hero, behind the head line's
-     html.m-enter until reveal.client.ts starts it (.is-entering); past the 700ms safety mark it fades in. */
-  html.m-enter:not(.m-enter-done) main > section:first-child:not(.hero, .is-entering, .is-entered) > .wrap { opacity: 0; }
-  html.m-enter.m-enter-done main > section:first-child:not(.hero, .is-entering, .is-entered) > .wrap { transition: opacity .4s var(--m-ease); }
+  /* A page without a kit hero waits, like the kit hero, behind the head line's html.m-enter until
+     reveal.client.ts starts its first section (.is-entering); past the 700ms safety mark it fades in. */
+  html.m-enter:not(.m-enter-done) main:has(> section:first-child:not(.hero, .is-entering, .is-entered)) > section > .wrap { opacity: 0; }
+  html.m-enter.m-enter-done main:has(> section:first-child:not(.hero, .is-entering, .is-entered)) > section > .wrap { transition: opacity .4s var(--m-ease); }
 
   /* a block below the first screen waits hidden until it scrolls in */
   [data-rv] { opacity: 0; }

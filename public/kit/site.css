@@ -96,7 +96,10 @@ html[data-theme="dark"] {
     .cn__core { position: relative; left: 0; width: 100%; margin: 0; order: 1; }
     .cn__tools { order: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); }
     .cn__tools .cn__tool { position: static; display: grid !important; margin: 0; left: auto !important; top: auto !important; }
-    .cn__node, .cn__glow, .cn__lines { display: none; } }
+    .cn__node, .cn__glow, .cn__lines { display: none; }
+    /* phones: no room for the wires, so the members line up above the card and still light up in turn */
+    .cn__people { order: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .cn__people .cn__node { display: block; position: static; margin: 0; width: 40px; height: 40px; border-radius: 11px; } }
 
   /* #layanan: the bento, each card a title, one line and a drawn picture (the client's reference) */
   main > section#layanan { height: auto; min-height: 100svh; background: var(--p-surface); }
@@ -681,9 +684,12 @@ main > section.section.ab-hero > .wrap:not(.grid) { display: flex; flex-directio
 .ab-hub__side { position: absolute; left: var(--x); top: 112px; translate: -50% 0; display: grid; justify-items: center; gap: 10px; }
 .ab-hub__side svg { box-sizing: content-box; padding: 13px; width: 24px; height: 24px; border-radius: 16px; color: var(--p-accent-text); background: var(--p-bg); box-shadow: 0 0 0 1px color-mix(in srgb, var(--p-ink) 12%, transparent); }
 .ab-hub__side b { font-weight: 500; font-size: var(--t-small); white-space: nowrap; }
+.ab-hub .ab-hub__m { display: none; }
 @media (max-width: 639px) {
-  .ab-hub { height: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); padding-top: 120px; }
+  /* no gap, so the four columns centre on 12.5/37.5/62.5/87.5%, where the phone lines land */
+  .ab-hub { height: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 150px; }
   .ab-hub .kv-hub__lines { display: none; }
+  .ab-hub .ab-hub__m { display: block; top: 88px; height: 62px; }
   .ab-hub__core { top: 0; }
   .ab-hub__side { position: static; translate: none; }
 }
@@ -955,3 +961,25 @@ main > section#tulis { padding-top: var(--s-7); }
   .kt-ch__item { padding-inline: 0; }
   .kt-ch__item + .kt-ch__item { border-left: 0; border-top: 1px solid color-mix(in srgb, var(--p-ink) 12%, transparent); }
 }
+
+/* each page's own moment, in the hero's language (pop, light, energy), on phones too; off for reduced motion */
+.kt-ch__ic { position: relative; }
+.kt-ch__ic::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 2px var(--p-accent); opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  /* contact: every channel sends a ring out in turn, like a message going out */
+  .kt-ch__ic::after { animation: kt-ping 3.6s cubic-bezier(.22, 1, .36, 1) infinite; }
+  .kt-ch__item:nth-child(2) .kt-ch__ic::after { animation-delay: 1.2s; }
+  .kt-ch__item:nth-child(3) .kt-ch__ic::after { animation-delay: 2.4s; }
+  /* members: the photos light up one after another, as the hero's members do */
+  .mb__photo { animation: mb-lit calc(var(--n, 12) * .7s) ease-in-out calc(1.2s + var(--i, 0) * .7s) infinite; }
+  .md__photo { animation: mb-lit 6s ease-in-out 1.2s infinite; }
+  /* projects: the open slot breathes, waiting for the next project */
+  .pj__plus { animation: pj-breathe 2.8s ease-in-out infinite; }
+}
+@keyframes kt-ping { 0% { opacity: .9; scale: 1; } 40%, 100% { opacity: 0; scale: 1.7; } }
+@keyframes mb-lit {
+  0%, 4% { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--p-ink) 9%, transparent); }
+  8%, 14% { box-shadow: inset 0 0 0 1px var(--p-accent), 0 0 0 3px var(--p-accent), 0 0 32px 6px color-mix(in srgb, var(--p-accent) 55%, transparent); }
+  22%, 100% { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--p-ink) 9%, transparent); }
+}
+@keyframes pj-breathe { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--p-accent) 22%, transparent), 0 0 28px color-mix(in srgb, var(--p-accent) 45%, transparent); } }

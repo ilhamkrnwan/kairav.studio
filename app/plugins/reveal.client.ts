@@ -59,42 +59,56 @@ function mask(h: HTMLElement) {
   return { lines, restore() { h.replaceChildren(own); if (!label) h.removeAttribute('aria-label') } }
 }
 
-// the heading rises; returns when what follows starts (motion.js: as its last line is half way up)
-function rise(h: HTMLElement) {
+// the heading rises from `at`; returns when what follows starts (motion.js: as its last line is half way up)
+function rise(h: HTMLElement, at: number) {
   const m = mask(h)
   h.removeAttribute('data-rv')
   const step = Math.min(80, 240 / Math.max(1, m.lines.length - 1))
   const anims = m.lines.flatMap((ws, k) => ws.map(w => w.animate(
     [{ transform: 'translateY(calc(100% + .2em))' }, { transform: 'none' }],
-    { duration: 700, delay: 80 + k * step, easing: EASE, fill: 'both' })))
+    { duration: 700, delay: at + 80 + k * step, easing: EASE, fill: 'both' })))
   Promise.all(anims.map(a => a.finished)).then(m.restore, m.restore)
-  return 80 + (m.lines.length - 1) * step + 220
+  return at + 80 + (m.lines.length - 1) * step + 220
 }
+
+// inside a block, as in the hero: a picture settles from 1.05 within its own frame, a member photo pops in
+const SETTLE = '.pj__media img, .pd__gallery img'
+const POP = '.mb__photo, .md__photo'
+const inside = (el: HTMLElement, sel: string) => [el, ...el.querySelectorAll<HTMLElement>(sel)].filter(n => n.matches(sel))
 
 function fadeUp(el: HTMLElement, delay: number) {
   const t = { duration: 520, delay, easing: EASE, fill: 'both' as const }
   const anims = [
     el.animate([{ opacity: 0 }, { opacity: 1 }], t),
     // added to whatever transform the block has of its own
-    el.animate([{ transform: 'translateY(12px)' }, { transform: 'none' }], { ...t, composite: 'add' })
+    el.animate([{ transform: 'translateY(12px)' }, { transform: 'none' }], { ...t, composite: 'add' }),
+    ...inside(el, SETTLE).map((img) => {
+      const r = getComputedStyle(img).borderRadius
+      return img.animate([{ scale: '1.05', clipPath: `inset(2.381% round ${r})` }, { scale: '1', clipPath: `inset(0 round ${r})` }],
+        { duration: 1100, delay, easing: EASE, fill: 'both' })
+    }),
+    ...inside(el, POP).map(p => p.animate([{ scale: '.88' }, { scale: '1' }],
+      { duration: 700, delay: delay + 60, easing: 'cubic-bezier(.2, .8, .2, 1.25)', fill: 'both' }))
   ]
   el.removeAttribute('data-rv')
   // done: hand the block back to its own styles (hover lifts, transitions)
   Promise.all(anims.map(a => a.finished)).then(() => anims.forEach(a => a.cancel()), () => {})
 }
 
-// what came in together, in reading order: per section its heading first, then its blocks 60ms apart
+// what came in together, in reading order: per section its heading first, then its blocks 60ms apart;
+// a later section in the same batch (the first screen on load) starts once the one before it is under way
 function play(els: HTMLElement[]) {
   els.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
   const at = new Map<Part, { t: number, k: number }>()
+  let last = 0
   for (const el of els) {
     const p = parts.get(el)!
-    const s = at.get(p) ?? { t: 0, k: 0 }
-    if (el === p.h) s.t = rise(el)
+    let s = at.get(p)
+    if (!s) at.set(p, s = { t: at.size ? last + 120 : 0, k: 0 })
+    if (el === p.h) last = s.t = rise(el, s.t)
     // a line above the heading (a pill) comes with its first line, as in the hero
-    else if (p.h && el.compareDocumentPosition(p.h) & Node.DOCUMENT_POSITION_FOLLOWING) fadeUp(el, 40)
-    else fadeUp(el, s.t + Math.min(s.k++, 6) * 60)
-    at.set(p, s)
+    else if (p.h && el.compareDocumentPosition(p.h) & Node.DOCUMENT_POSITION_FOLLOWING) fadeUp(el, s.t + 40)
+    else { const d = s.t + Math.min(s.k++, 6) * 60; fadeUp(el, d); last = Math.max(last, d) }
   }
 }
 
@@ -110,27 +124,36 @@ export default defineNuxtPlugin((nuxtApp) => {
       if (els.length) play(els)
     }, { rootMargin: '0px 0px -8% 0px' })
 
-    const watch = (root: Element, all: boolean) => {
+    // held: the block is hidden by motion.css on load, so one already on the first screen enters now, in a
+    // single sequence with the rest of that screen; one not held and already on screen is left as it stands
+    const now: HTMLElement[] = []
+    const watch = (root: Element, held: boolean) => {
       const h = root.querySelector<HTMLElement>('h1, h2')
       const p: Part = { h: h && !h.closest(LISTS) ? h : null }
       for (const el of [...(p.h ? [p.h] : []), ...blocks(root, p.h)]) {
-        if (!all && el.getBoundingClientRect().top < innerHeight) continue
+        const seen = el.getBoundingClientRect().top < innerHeight
+        if (seen && !held) continue
         el.dataset.rv = ''
         parts.set(el, p)
-        io.observe(el)
+        if (seen) now.push(el)
+        else io.observe(el)
       }
     }
-    const rest = () => {
-      for (const root of document.querySelectorAll('main > section:not(.hero, :first-child), footer .kv-cta, footer .kv-band')) watch(root, false)
+    // held: motion.css hides every section of the page until it enters, so even what is on the first screen may wait
+    const rest = (held: boolean) => {
+      for (const root of document.querySelectorAll('main > section:not(.hero, :first-child)')) watch(root, held)
+      for (const root of document.querySelectorAll('footer .kv-cta, footer .kv-band')) watch(root, false)
     }
 
-    if (!first) return rest()
+    if (!first) return rest(false)
     // the fonts first (a line set in the fallback face breaks elsewhere), 250ms at most, as the kit hero does
     Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 250))]).then(() => {
-      // the safety mark won: CSS is fading it in, and it stands once that is through
-      if (document.documentElement.classList.contains('m-enter-done')) setTimeout(stand, 450)
-      else { watch(first, true); first.classList.add('is-entering') }
-      rest()
+      // the safety mark won: CSS is fading the page in, and it stands once that is through
+      if (document.documentElement.classList.contains('m-enter-done')) { setTimeout(stand, 450); return rest(false) }
+      watch(first, true)
+      rest(true)
+      play(now)
+      first.classList.add('is-entering')
     })
   })
 })

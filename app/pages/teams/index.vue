@@ -25,8 +25,8 @@ useSeoMeta({
 
   <section class="section" id="daftar" :aria-label="$t('Member list')">
     <div class="wrap">
-      <ul class="mb-grid" role="list">
-        <li v-for="m in members" :key="m.handle" class="mb">
+      <ul class="mb-grid" role="list" :style="`--n:${members.length}`">
+        <li v-for="(m, i) in members" :key="m.handle" class="mb" :style="`--i:${i}`">
           <a class="mb__card" :href="localePath(`/teams/${m.handle.toLowerCase()}`)">
             <span class="mb__photo"><img :src="avatar(m, 400)" alt="" width="400" height="400" loading="lazy"></span>
             <span class="mb__name">{{ m.name }}</span>

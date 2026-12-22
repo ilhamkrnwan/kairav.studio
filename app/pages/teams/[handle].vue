@@ -35,7 +35,7 @@ useSeoMeta({
 <template>
 <main id="top">
   <!-- Member page (kairavstudio.md K8), data from app/data/members.ts. -->
-  <section class="section pd md" aria-labelledby="md-h">
+  <section class="section pd md" aria-labelledby="md-h" :style="`--n:${others.length + 2};--step:1.5s`">
     <div class="wrap">
       <a class="pd__back" :href="localePath('/teams')"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>{{ $t('All members') }}</a>
       <div class="md__profile">
@@ -63,7 +63,7 @@ useSeoMeta({
           <a class="btn btn--secondary" :href="localePath('/teams')">{{ $t('See all members') }}</a>
         </div>
         <ul class="mb-grid" role="list">
-          <li v-for="o in others" :key="o.handle" class="mb">
+          <li v-for="(o, i) in others" :key="o.handle" class="mb" :style="`--i:${i + 2}`">
             <a class="mb__card" :href="localePath(`/teams/${o.handle.toLowerCase()}`)"><span class="mb__photo"><img :src="avatar(o, 400)" alt="" width="400" height="400" loading="lazy"></span><span class="mb__name">{{ o.name }}</span><span class="mb__role">{{ $t(o.role ?? 'Developer') }}</span></a>
           </li>
         </ul>

@@ -22,6 +22,8 @@ useHead({
     { name: 'theme-color', content: '#0b0c0f', media: '(prefers-color-scheme: dark)' }
   ],
   link: [
+    { rel: 'preload', as: 'font', type: 'font/woff2', href: '/kit/fonts/red-hat-display-latin-wght-normal.woff2', crossorigin: '' },
+    { rel: 'preload', as: 'font', type: 'font/woff2', href: '/kit/fonts/red-hat-text-latin-wght-normal.woff2', crossorigin: '' },
     { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
     { rel: 'icon', type: 'image/png', sizes: '96x96', href: '/favicon-96x96.png' },
     { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
@@ -30,8 +32,8 @@ useHead({
   ],
   script: [
     // before paint, as in the prototype: the visitor's theme, then the classes the kit's entrances wait on
-    { innerHTML: 'try{const t=localStorage.getItem("kairav-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}' },
-    { innerHTML: 'document.documentElement.classList.add("m-enter","mo-js");setTimeout(()=>document.documentElement.classList.add("m-enter-done"),700);setTimeout(()=>document.documentElement.classList.add("mo-safe"),2500)' },
+    { innerHTML: 'try{const t=localStorage.getItem("kairav-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("nav-boot");if(scrollY>16)document.documentElement.classList.add("is-scrolled")' },
+    { innerHTML: 'document.documentElement.classList.add("m-enter","mo-js");setTimeout(()=>document.documentElement.classList.add("m-enter-done"),700);setTimeout(()=>document.documentElement.classList.remove("nav-boot"),700);setTimeout(()=>document.documentElement.classList.add("mo-safe"),2500)' },
     {
       type: 'application/ld+json',
       innerHTML: JSON.stringify({

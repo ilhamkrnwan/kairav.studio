@@ -104,7 +104,7 @@ try {
           const gallery = document.createElement('div')
           gallery.className = 'gallery'
           art.append(gallery)
-          for (const group of [photos.slice(0, 3), photos.slice(3, 7), photos.slice(7)]) {
+          for (const group of [photos.slice(0, 4), photos.slice(4, 8), photos.slice(8)]) {
             const row = document.createElement('div')
             row.className = 'row'
             gallery.append(row)

@@ -9,7 +9,7 @@ export const members: Member[] = [
   {
     "handle": "adianvel",
     "id": 146847315,
-    "name": "Adiansyah",
+    "name": "M. Ilham Adiansyah",
     "role": "Freelance Developer",
     "bio": "Curious about how everything works, and currently freelancing.",
     "loc": "Yogyakarta",
@@ -66,7 +66,7 @@ export const members: Member[] = [
   {
     "handle": "ilhamkrnwan",
     "id": 108761467,
-    "name": "K A I R A V",
+    "name": "Ilham Kurniawan",
     "role": "Fullstack Web & Mobile Developer",
     "bio": "Builds modern web and mobile apps that are ready to grow, while going deeper into AI.",
     "loc": "Blora – Yogyakarta",
@@ -104,7 +104,7 @@ export const members: Member[] = [
   {
     "handle": "JurisDataNerd",
     "id": 158026102,
-    "name": "PsychoNerd",
+    "name": "Fauzan Arisanto",
     "role": "Web & Fullstack Developer",
     "bio": "Builds websites from the interface to the system behind it, and takes freelance projects.",
     "loc": "Indonesia",

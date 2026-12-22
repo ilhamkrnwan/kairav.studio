@@ -29,7 +29,7 @@
   },
   "/teams/adianvel": {
     "image": "/og/id/teams/adianvel.jpg",
-    "alt": "Kairav Studio · Anggota tim · Adiansyah · Developer lepas"
+    "alt": "Kairav Studio · Anggota tim · M. Ilham Adiansyah · Developer lepas"
   },
   "/teams/fantzyyy": {
     "image": "/og/id/teams/fantzyyy.jpg",
@@ -41,7 +41,7 @@
   },
   "/teams/ilhamkrnwan": {
     "image": "/og/id/teams/ilhamkrnwan.jpg",
-    "alt": "Kairav Studio · Anggota tim · K A I R A V · Fullstack Web & Mobile Developer"
+    "alt": "Kairav Studio · Anggota tim · Ilham Kurniawan · Fullstack Web & Mobile Developer"
   },
   "/teams/ilhamust": {
     "image": "/og/id/teams/ilhamust.jpg",
@@ -49,7 +49,11 @@
   },
   "/teams/jurisdatanerd": {
     "image": "/og/id/teams/jurisdatanerd.jpg",
-    "alt": "Kairav Studio · Anggota tim · PsychoNerd · Web & Fullstack Developer"
+    "alt": "Kairav Studio · Anggota tim · Fauzan Arisanto · Web & Fullstack Developer"
+  },
+  "/teams/mofttach": {
+    "image": "/og/id/teams/mofttach.jpg",
+    "alt": "Kairav Studio · Anggota tim · Mohammad Fattachul 'Alim · Developer AI, Blockchain & IoT"
   },
   "/teams/rahmativaldy": {
     "image": "/og/id/teams/rahmativaldy.jpg",
@@ -58,6 +62,10 @@
   "/teams/reyyy-05": {
     "image": "/og/id/teams/reyyy-05.jpg",
     "alt": "Kairav Studio · Anggota tim · Reyhan Albar Fahryan · Developer"
+  },
+  "/teams/san1700": {
+    "image": "/og/id/teams/san1700.jpg",
+    "alt": "Kairav Studio · Anggota tim · Mohammad Ikhsan · Video Editor & Kreator Visual"
   },
   "/teams/ulililzam": {
     "image": "/og/id/teams/ulililzam.jpg",
@@ -101,7 +109,7 @@
   },
   "/en/teams/adianvel": {
     "image": "/og/en/teams/adianvel.jpg",
-    "alt": "Kairav Studio · Team member · Adiansyah · Freelance Developer"
+    "alt": "Kairav Studio · Team member · M. Ilham Adiansyah · Freelance Developer"
   },
   "/en/teams/fantzyyy": {
     "image": "/og/en/teams/fantzyyy.jpg",
@@ -113,7 +121,7 @@
   },
   "/en/teams/ilhamkrnwan": {
     "image": "/og/en/teams/ilhamkrnwan.jpg",
-    "alt": "Kairav Studio · Team member · K A I R A V · Fullstack Web & Mobile Developer"
+    "alt": "Kairav Studio · Team member · Ilham Kurniawan · Fullstack Web & Mobile Developer"
   },
   "/en/teams/ilhamust": {
     "image": "/og/en/teams/ilhamust.jpg",
@@ -121,7 +129,11 @@
   },
   "/en/teams/jurisdatanerd": {
     "image": "/og/en/teams/jurisdatanerd.jpg",
-    "alt": "Kairav Studio · Team member · PsychoNerd · Web & Fullstack Developer"
+    "alt": "Kairav Studio · Team member · Fauzan Arisanto · Web & Fullstack Developer"
+  },
+  "/en/teams/mofttach": {
+    "image": "/og/en/teams/mofttach.jpg",
+    "alt": "Kairav Studio · Team member · Mohammad Fattachul 'Alim · AI, Blockchain & IoT Developer"
   },
   "/en/teams/rahmativaldy": {
     "image": "/og/en/teams/rahmativaldy.jpg",
@@ -130,6 +142,10 @@
   "/en/teams/reyyy-05": {
     "image": "/og/en/teams/reyyy-05.jpg",
     "alt": "Kairav Studio · Team member · Reyhan Albar Fahryan · Developer"
+  },
+  "/en/teams/san1700": {
+    "image": "/og/en/teams/san1700.jpg",
+    "alt": "Kairav Studio · Team member · Mohammad Ikhsan · Video Editor & Visual Creator"
   },
   "/en/teams/ulililzam": {
     "image": "/og/en/teams/ulililzam.jpg",

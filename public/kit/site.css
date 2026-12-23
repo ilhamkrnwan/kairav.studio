@@ -262,7 +262,8 @@ html[data-theme="dark"] {
   /* bento: each project is a picture tile plus a caption under it, never one outlined box */
   .pj-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--s-7) var(--s-5); align-items: start; }
   .pj { --h: 260px; grid-column: span 2; display: grid; gap: var(--s-4); color: inherit; text-decoration: none; }
-  .pj--xl { grid-column: span 4; --h: 420px; } .pj--tall { --h: 420px; } .pj--half { grid-column: span 3; --h: 320px; } .pj--wide { grid-column: span 4; }
+  .pj--xl { grid-column: span 4; --h: 420px; } .pj--tall { --h: 420px; } .pj--half { grid-column: span 3; --h: 320px; } .pj--wide { grid-column: span 4; } .pj--full { grid-column: 1 / -1; --h: 220px; }
+  .pj--yours.pj--full { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; gap: var(--s-6); }
   .pj__media { position: relative; height: var(--h); overflow: hidden; border-radius: var(--r-lg); background: var(--p-surface);
     border: 1px solid color-mix(in srgb, var(--p-ink) 8%, transparent);
     transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s; }
@@ -293,8 +294,8 @@ html[data-theme="dark"] {
     box-shadow: 0 0 0 8px color-mix(in srgb, var(--p-accent) 16%, transparent); transition: transform .35s var(--ease); }
   .pj--yours:hover .pj__plus { transform: rotate(90deg) scale(1.08); }
   @media (prefers-reduced-motion: reduce) { .pj__media, .pj__media img, .pj__go, .pj__plus { transition: none; } a.pj:hover .pj__media { transform: none; } }
-  @media (max-width: 1023px) { .pj-grid { grid-template-columns: 1fr 1fr; } .pj { grid-column: span 1; --h: 240px; } .pj--xl, .pj--wide { grid-column: 1 / -1; --h: 320px; } }
-  @media (max-width: 639px) { .pj-grid { grid-template-columns: 1fr; row-gap: var(--s-6); } .pj, .pj--xl, .pj--wide { grid-column: auto; --h: auto; } .pj__media { aspect-ratio: 16 / 10; } }
+  @media (max-width: 1023px) { .pj-grid { grid-template-columns: 1fr 1fr; } .pj { grid-column: span 1; --h: 240px; } .pj--xl, .pj--wide, .pj--full { grid-column: 1 / -1; --h: 320px; } .pj--yours.pj--full { --h: 200px; } }
+  @media (max-width: 639px) { .pj-grid { grid-template-columns: 1fr; row-gap: var(--s-6); } .pj, .pj--xl, .pj--wide, .pj--full { grid-column: auto; --h: auto; } .pj--yours.pj--full { grid-template-columns: 1fr; gap: var(--s-4); } .pj__media { aspect-ratio: 16 / 10; } }
   /* #faq: native details, two columns, nothing promised that kairavstudio.md does not allow (K1, K3, §2.3) */
   main > section#faq { height: auto; background: var(--p-surface); }
   main > section#faq > .kfaq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-7); align-items: start; }
@@ -886,10 +887,11 @@ main > section.section.pd > .wrap:not(.grid) { display: block; }
 .pd__head { display: grid; gap: var(--s-4); justify-items: start; margin-bottom: var(--s-7); }
 .pd__head h1 { margin: 0; max-width: 18ch; }
 .pd__gallery { display: grid; grid-template-columns: 2fr 1fr; gap: var(--s-4); margin: 0 0 var(--s-8); }
+.pd__gallery:has(> figure:only-child) { grid-template-columns: 1fr; }
 .pd__gallery figure { margin: 0; display: grid; gap: var(--s-2); }
 .pd__gallery img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 22px; display: block; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--p-ink) 9%, transparent); background: var(--p-surface); }
-.pd__gallery figure:last-child img { height: 100%; aspect-ratio: auto; object-position: 50% 30%; }
-.pd__gallery figure:last-child { grid-template-rows: 1fr auto; }
+.pd__gallery figure:last-child:not(:only-child) img { height: 100%; aspect-ratio: auto; object-position: 50% 30%; }
+.pd__gallery figure:last-child:not(:only-child) { grid-template-rows: 1fr auto; }
 .pd__gallery figcaption { font-size: var(--t-label); color: var(--muted); padding-inline: var(--s-1); }
 .pd__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-8); align-items: start; }
 .pd__facts { margin: 0; display: grid; border-top: 1px solid color-mix(in srgb, var(--p-ink) 12%, transparent); }

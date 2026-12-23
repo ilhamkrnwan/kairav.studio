@@ -35,6 +35,10 @@ const rowsB = members.slice(half)
 // ponytail: tile sizes of the prototype's 3×3 grid, by position; slots 2–8 fill as real projects arrive (K25).
 // The invite tile takes the next free slot, and the prototype's wide 9th slot once 8 projects exist.
 const size = ['pj--xl', 'pj--tall', '', '', '', 'pj--half', 'pj--half', '']
+const inviteSize = computed(() => {
+  const n = Math.min(projects.length, 8)
+  return n === 2 ? 'pj--full' : (size[n] ?? 'pj--wide')
+})
 const faq = [
   { q: 'What services does Kairav Studio offer?', a: 'Websites and landing pages, system integration, AI adoption, and IoT. If you need something else, tell us anyway; we will say honestly if it is not our area.' },
   { q: 'What happens after the project launches?', a: 'You pick one: we look after it regularly, we hand the code and access over to your team, or you call us when you need fixes and new features.' },
@@ -307,7 +311,7 @@ onMounted(() => {
             <div class="pj__team"><span class="pj__avs"><img v-for="m in team(p)" :key="m.handle" :src="avatar(m)" alt="" width="24" height="24"></span>{{ Object.keys(p.roles).join(', ') }}</div>
           </div>
         </a>
-        <a class="pj pj--yours" :class="size[Math.min(projects.length, 8)] ?? 'pj--wide'" :href="`mailto:${site.email}`">
+        <a class="pj pj--yours" :class="inviteSize" :href="`mailto:${site.email}`">
           <div class="pj__media"><span class="pj__plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></div>
           <div class="pj__body">
             <div class="pj__meta"><span class="pj__chip">{{ $t('Next') }}</span><span>{{ $t('Your project') }}</span></div>

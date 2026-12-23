@@ -61,7 +61,7 @@ export const projects: Project[] = [
     summary: 'A gamification platform for the Siap Impact program held by Kemendukbangga and ECC Career Center Yogyakarta, joined by 425 participants.',
     lead: 'A gamification platform built for the Siap Impact 2026 program held by Kemendukbangga and ECC Career Center Yogyakarta, guiding 425 participants through learning tracks and interactive quests.',
     description: 'Future Quest Siap Impact 2026: a gamification platform for the Siap Impact program by Kemendukbangga and ECC Career Center Yogyakarta, built by the Kairav Studio team.',
-    img: '/images/ecc-future-quest-1.png',
+    img: '/images/ecc-future-quest-1.jpg',
     imgAlt: 'Home page of Future Quest Siap Impact 2026',
     kind: 'Collaboration',
     status: 'Done',
@@ -71,7 +71,7 @@ export const projects: Project[] = [
     demo: 'https://bootcamp-siapimpact.ecc.co.id/',
     built: ['Quest-based gamification platform', 'Participant track selection', 'Program journey guide'],
     gallery: [
-      { src: '/images/ecc-future-quest-1.png', alt: 'Home page of Future Quest Siap Impact 2026', caption: 'Home page' }
+      { src: '/images/ecc-future-quest-1.jpg', alt: 'Home page of Future Quest Siap Impact 2026', caption: 'Home page' }
     ],
     roles: {
       JurisDataNerd: 'Fullstack Developer',

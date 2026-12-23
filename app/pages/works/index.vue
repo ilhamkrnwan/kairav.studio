@@ -34,7 +34,7 @@ useSeoMeta({
             <p>{{ $t(p.summary) }}</p>
           </div>
         </a>
-        <a class="pj pj--yours pj--half" :href="`mailto:${site.email}`">
+        <a class="pj pj--yours" :class="projects.length % 2 === 0 ? 'pj--full' : 'pj--half'" :href="`mailto:${site.email}`">
           <div class="pj__media"><span class="pj__plus" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></div>
           <div class="pj__body">
             <div class="pj__meta"><span class="pj__chip">{{ $t('Next') }}</span><span>{{ $t('Your project') }}</span></div>

@@ -79,6 +79,10 @@
     "image": "/og/id/works/genius-unu.jpg",
     "alt": "Kairav Studio · Project · GENIUS UNU Jogja 2026 · Universitas Nahdlatul Ulama Yogyakarta"
   },
+  "/works/future-quest-siap-impact": {
+    "image": "/og/id/works/future-quest-siap-impact.jpg",
+    "alt": "Kairav Studio · Project · Future Quest Siap Impact 2026 · Kemendukbangga & ECC Career Center Yogyakarta"
+  },
   "/en": {
     "image": "/og/en/home.jpg",
     "alt": "Kairav Studio · Websites, system integration, AI and IoT"
@@ -158,5 +162,9 @@
   "/en/works/genius-unu": {
     "image": "/og/en/works/genius-unu.jpg",
     "alt": "Kairav Studio · Projects · GENIUS UNU Jogja 2026 · Universitas Nahdlatul Ulama Yogyakarta"
+  },
+  "/en/works/future-quest-siap-impact": {
+    "image": "/og/en/works/future-quest-siap-impact.jpg",
+    "alt": "Kairav Studio · Projects · Future Quest Siap Impact 2026 · Kemendukbangga & ECC Career Center Yogyakarta"
   }
 }

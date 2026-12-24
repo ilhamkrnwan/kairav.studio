@@ -159,17 +159,26 @@ export const members: Member[] = [
     "social": []
   },
   {
+    // role, bio, web and social links from reyhanalbar.vercel.app, given by the team (23 Dec 2026)
     "handle": "Reyyy-05",
     "id": 195167960,
     "name": "Reyhan Albar Fahryan",
-    "role": null,
-    "bio": "Ready to try anything interesting.",
+    "role": "Fullstack, IoT & Mobile Developer",
+    "bio": "Builds web and mobile apps alongside connected IoT devices, and creates digital visual content.",
     "loc": "Yogyakarta",
-    "web": null,
+    "web": "https://reyhanalbar.vercel.app",
     "social": [
+      {
+        "type": "email",
+        "url": "mailto:rayhanalbar75@gmail.com"
+      },
       {
         "type": "instagram",
         "url": "https://www.instagram.com/reyhanalbar_05/"
+      },
+      {
+        "type": "linkedin",
+        "url": "https://www.linkedin.com/in/reyhan-albar-fahryan"
       }
     ]
   },
@@ -198,14 +207,24 @@ export const members: Member[] = [
     ]
   },
   {
+    // role, bio, web and social links from ulilzam.dev, given by the team (24 Dec 2026)
     "handle": "ulililzam",
     "id": 145528079,
     "name": "Ah Irfan Ulil Ilzam",
-    "role": "Mobile Developer",
-    "bio": "Makes apps for phones.",
+    "role": "Mobile Engineer",
+    "bio": "Ships production mobile apps built to run reliably offline, alongside supporting web platforms for everyday field operations.",
     "loc": "Yogyakarta",
-    "web": null,
-    "social": []
+    "web": "https://ulilzam.dev",
+    "social": [
+      {
+        "type": "email",
+        "url": "mailto:ulilirvan@gmail.com"
+      },
+      {
+        "type": "instagram",
+        "url": "https://instagram.com/ulil.ilzam"
+      }
+    ]
   },
   {
     "handle": "zer005",

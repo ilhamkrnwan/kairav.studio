@@ -702,6 +702,8 @@ main > section.ab-hero { height: auto; min-height: 0; position: relative; isolat
     linear-gradient(to right, var(--gridline) 1px, transparent 1px) 0 0 / 80px 80px,
     linear-gradient(to bottom, var(--gridline) 1px, transparent 1px) 0 0 / 80px 80px;
   -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent); mask-image: linear-gradient(to bottom, #000 50%, transparent); }
+/* nothing after it but the footer, whose ground would cut the glow (the error page) */
+.ab-hero:last-child::before { bottom: 0; }
 main > section.section.ab-hero > .wrap:not(.grid) { display: flex; flex-direction: column; align-items: center; gap: var(--s-5); text-align: center; }
 .ab-hero h1 { margin: 0; max-width: 16ch; }
 .ab-lead { margin: 0; max-width: 60ch; color: var(--muted); }

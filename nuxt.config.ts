@@ -5,7 +5,7 @@ export default defineNuxtConfig({
 
   components: [{ path: '~/components', pathPrefix: false }],
 
-  // The design kit (public/kit) is the prototype's own CSS, linked in app.vue in the prototype's order.
+  // The design kit (public/kit) is the prototype's own CSS, linked in useSiteHead.ts in the prototype's order.
   // Variable fonts live in public/kit/fonts and are declared in site.css so Vite dev hydration never unloads them.
   css: ['~/assets/css/motion.css'],
 

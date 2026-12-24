@@ -1,8 +1,15 @@
 <script setup lang="ts">
 import type { NuxtError } from '#app'
 
-defineProps<{ error: NuxtError }>()
+const props = defineProps<{ error: NuxtError }>()
+const { t } = useI18n()
 const localePath = useLocalePath()
+
+useSiteHead()
+useHead({
+  title: () => props.error.statusCode === 404 ? t('Page not found') : String(props.error.statusCode),
+  meta: [{ name: 'robots', content: 'noindex' }]
+})
 </script>
 
 <template>

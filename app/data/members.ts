@@ -159,12 +159,12 @@ export const members: Member[] = [
     "social": []
   },
   {
-    // role, bio, web and social links from reyhanalbar.vercel.app, given by the team (23 Dec 2026)
+    // role, bio, web and social links confirmed by Reyyy-05 (29 Dec 2026) and reyhanalbar.vercel.app
     "handle": "Reyyy-05",
     "id": 195167960,
     "name": "Reyhan Albar Fahryan",
     "role": "Fullstack, IoT & Mobile Developer",
-    "bio": "Builds web and mobile apps alongside connected IoT devices, and creates digital visual content.",
+    "bio": "Works directly with people in the field to uncover real problems, then recommends and builds practical digital solutions across web, mobile, and connected IoT devices.",
     "loc": "Yogyakarta",
     "web": "https://reyhanalbar.vercel.app",
     "social": [

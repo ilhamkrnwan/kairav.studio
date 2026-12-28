@@ -83,6 +83,14 @@
     "image": "/og/id/works/future-quest-siap-impact.jpg",
     "alt": "Kairav Studio · Project · Future Quest Siap Impact 2026 · Kemendukbangga & ECC Career Center Yogyakarta"
   },
+  "/works/serenade-banda-neira": {
+    "image": "/og/id/works/serenade-banda-neira.jpg",
+    "alt": "Kairav Studio · Project · Serenade Banda Neira · Serenade Food & Beverage, Banda Neira"
+  },
+  "/works/bandanaira-cloud": {
+    "image": "/og/id/works/bandanaira-cloud.jpg",
+    "alt": "Kairav Studio · Project · Visit Banda Naira · Banda Neira National Living Labs"
+  },
   "/en": {
     "image": "/og/en/home.jpg",
     "alt": "Kairav Studio · Websites, system integration, AI and IoT"
@@ -166,5 +174,13 @@
   "/en/works/future-quest-siap-impact": {
     "image": "/og/en/works/future-quest-siap-impact.jpg",
     "alt": "Kairav Studio · Projects · Future Quest Siap Impact 2026 · Kemendukbangga & ECC Career Center Yogyakarta"
+  },
+  "/en/works/serenade-banda-neira": {
+    "image": "/og/en/works/serenade-banda-neira.jpg",
+    "alt": "Kairav Studio · Projects · Serenade Banda Neira · Serenade Food & Beverage, Banda Neira"
+  },
+  "/en/works/bandanaira-cloud": {
+    "image": "/og/en/works/bandanaira-cloud.jpg",
+    "alt": "Kairav Studio · Projects · Visit Banda Naira · Banda Neira National Living Labs"
   }
 }

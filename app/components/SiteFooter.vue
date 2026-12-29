@@ -3,6 +3,7 @@ const localePath = useLocalePath()
 const switchLocalePath = useSwitchLocalePath()
 const { locale, locales } = useI18n()
 const other = computed(() => locales.value.find(l => l.code !== locale.value)!)
+const year = useState('footer-year', () => new Date().getFullYear())
 </script>
 
 <template>
@@ -56,7 +57,7 @@ const other = computed(() => locales.value.find(l => l.code !== locale.value)!)
     </div>
   </div>
   <div class="wrap kv-foot">
-    <p>&copy; 2026 Kairav Studio <a class="kv-lang" :href="switchLocalePath(other.code)" :hreflang="other.code" :lang="other.code">{{ other.name }}</a></p>
+    <p>&copy; {{ year }} Kairav Studio <a class="kv-lang" :href="switchLocalePath(other.code) || localePath('/', other.code)" :hreflang="other.code" :lang="other.code">{{ other.name }}</a></p>
     <a href="#top" class="kv-foot__top">{{ $t('Back to top') }} <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
   </div>
 </footer>

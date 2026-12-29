@@ -10,7 +10,7 @@ export default defineEventHandler((event) => {
   ]
 
   const urls = paths.flatMap((path) => {
-    const id = `${site.url}${path}`
+    const id = `${site.url}${path || '/'}`
     const en = `${site.url}/en${path}`
     const alt = `
     <xhtml:link rel="alternate" hreflang="id" href="${id}" />

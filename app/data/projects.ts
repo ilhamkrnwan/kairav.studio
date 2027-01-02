@@ -77,6 +77,64 @@ export const projects: Project[] = [
       JurisDataNerd: 'Fullstack Developer',
       adianvel: 'Fullstack Developer'
     }
+  },
+  {
+    slug: 'serenade-banda-neira',
+    title: 'Serenade Banda Neira',
+    summary: 'An evening espresso bar and nutmeg bistro website in Dwi Warna, Banda Neira, featuring an interactive menu and visitor guide.',
+    lead: 'An official website for Serenade Food & Beverage in Dwi Warna, Banda Neira, showcasing its evening espresso and Banda nutmeg menu, walking distances from nearby heritage landmarks, and reservation info built to load lightly on island networks.',
+    description: 'Serenade Banda Neira: an evening espresso bar and nutmeg bistro website in Dwi Warna, Banda Neira, built by a Kairav Studio member.',
+    img: '/images/serenade-hero.jpg',
+    imgAlt: 'Home page of Serenade Banda Neira',
+    kind: 'Solo',
+    status: 'Done',
+    year: 2026,
+    institution: 'Serenade Food & Beverage, Banda Neira',
+    service: 'Websites',
+    demo: 'https://serenade-weld.vercel.app/',
+    built: [
+      'Interactive menu and dish search',
+      'Visitor guide and nearby landmark distances',
+      'Lightweight layout for island connections',
+      'Reservation info and traveler FAQ'
+    ],
+    gallery: [
+      { src: '/images/serenade-hero.jpg', alt: 'Home page of Serenade Banda Neira', caption: 'Home page' },
+      { src: '/images/serenade-menu.jpg', alt: 'Evening menu catalog on Serenade Banda Neira', caption: 'Evening menu' }
+    ],
+    roles: {
+      'Reyyy-05': 'Web Designer & Developer'
+    }
+  },
+  {
+    slug: 'bandanaira-cloud',
+    title: 'Visit Banda Naira',
+    summary: 'An integrated digital platform for the Banda Islands uniting a cross-island tourism and heritage map, community article portal, and local spice traceability.',
+    lead: 'An integrated digital platform built for the Banda Islands during Banda Neira National Living Labs 2026, bringing together a cross-island tourism and heritage map, verified community articles, a local MSME directory, and local spice supply-chain tracking.',
+    description: 'Visit Banda Naira (bandanaira.cloud): an integrated tourism, heritage map, and community platform for the Banda Islands.',
+    img: '/images/bandanaira-wisata.jpg',
+    imgAlt: 'Destinations and stays directory on Visit Banda Naira',
+    kind: 'Collaboration',
+    status: 'In progress',
+    year: 2026,
+    institution: 'Banda Neira National Living Labs',
+    service: 'Websites',
+    demo: 'https://bandanaira.cloud/',
+    built: [
+      'Verified community article and literacy portal',
+      'Cross-island tourism and heritage map',
+      'Local stays and MSME directory',
+      'Local spice origin tracking'
+    ],
+    gallery: [
+      { src: '/images/bandanaira-wisata.jpg', alt: 'Destinations and stays directory on Visit Banda Naira', caption: 'Destinations & stays' },
+      { src: '/images/bandanaira-peta.jpg', alt: 'Interactive island map of the Banda Islands on Visit Banda Naira', caption: 'Interactive island map' }
+    ],
+    roles: {
+      'Reyyy-05': 'CMS Developer & Content Manager',
+      JurisDataNerd: 'Team member',
+      zer005: 'Team member'
+    }
   }
 ]
 
